@@ -1,92 +1,49 @@
-"use client";
+'use client'
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-
-import { Button } from "@/widgets/Button";
+import { Button } from '@/widgets/Button'
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/widgets/Card";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/widgets/Form";
-import { Input } from "@/widgets/Input";
-import { loginFormSchema } from "../../utils/schema/loginFormSchema";
-import { PasswordInput } from "@/widgets/PasswordInput";
-
-type LoginFormValues = z.infer<typeof loginFormSchema>;
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/widgets/Card'
+import { useAuthStore } from '@/lib/stores/useAuthStore'
 
 export function LoginForm() {
-  const form = useForm<LoginFormValues>({
-    resolver: zodResolver(loginFormSchema),
-    defaultValues: {
-      email: "",
-      password: "",
-    },
-  });
+    const { login, isLoading } = useAuthStore()
 
-  function onSubmit(data: LoginFormValues) {
-    // Handle login logic here
-    console.log(data);
-  }
-
-  return (
-    <Card className="w-full max-w-md">
-      <CardHeader>
-        <CardTitle className="text-2xl">Login</CardTitle>
-        <CardDescription>
-          Enter your credentials to access your account
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="email"
-                      placeholder="you@example.com"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Password</FormLabel>
-                  <FormControl>
-                    <PasswordInput {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" className="w-full">
-              Sign in
-            </Button>
-          </form>
-        </Form>
-      </CardContent>
-    </Card>
-  );
+    return (
+        <Card className="w-full max-w-md">
+            <CardHeader className="text-center">
+                <CardTitle className="text-3xl font-bold">
+                    Welcome to PanPal
+                </CardTitle>
+                <CardDescription className="text-base">
+                    Your AI cooking companion. Sign in to upload your cooking
+                    photos and get instant feedback!
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <Button
+                    className="w-full py-6 text-lg"
+                    disabled={isLoading}
+                    onClick={() => login('/dashboard')}
+                >
+                    {isLoading ? 'Redirecting...' : 'Sign In'}
+                </Button>
+                <div className="text-center">
+                    <button
+                        className="text-muted-foreground text-sm hover:underline"
+                        onClick={() => {
+                            window.location.href =
+                                '/auth/login?screen_hint=signup'
+                        }}
+                    >
+                        Don&apos;t have an account? Sign up
+                    </button>
+                </div>
+            </CardContent>
+        </Card>
+    )
 }

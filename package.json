@@ -13,6 +13,7 @@
         "prepare": "husky"
     },
     "dependencies": {
+        "@auth0/nextjs-auth0": "^4.14.0",
         "@hookform/resolvers": "^5.2.2",
         "@radix-ui/react-label": "^2.1.8",
         "@radix-ui/react-slot": "^1.2.4",
@@ -24,8 +25,10 @@
         "react": "19.2.3",
         "react-dom": "19.2.3",
         "react-hook-form": "^7.68.0",
+        "server-only": "^0.0.1",
         "tailwind-merge": "^3.4.0",
-        "zod": "^4.1.13"
+        "zod": "^4.1.13",
+        "zustand": "^5.0.9"
     },
     "devDependencies": {
         "@next/eslint-plugin-next": "^16.0.10",

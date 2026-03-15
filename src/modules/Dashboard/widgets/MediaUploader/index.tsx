@@ -10,27 +10,30 @@ import {
     CardHeader,
     CardTitle,
 } from '@/widgets/Card'
+import Dropzone from 'react-dropzone'
 import { useUploadMedia } from '@/hooks/queriesMutations/media/useUploadMedia'
-import MediaResponse from '@/types/Media/MediaResponse.type'
 import Image from 'next/image'
-
-const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
-const MAX_SIZE_MB = 10
+import {
+    ACCEPTED_TYPES,
+    DROPZONE_ACCEPT,
+    FILE_LABELS,
+    MAX_SIZE_MB,
+} from '../../utils/constants'
 
 interface MediaUploaderProps {
-    onUploadSuccess?: (media: MediaResponse) => void
+    onUploadSuccess?: () => void
 }
 
 export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
     const [preview, setPreview] = useState<string | null>(null)
     const [selectedFile, setSelectedFile] = useState<File | null>(null)
-    const [dragOver, setDragOver] = useState(false)
+    const [dragOver, setDragOver] = useState<boolean>(false)
 
     const uploadMutation = useUploadMedia()
 
     const handleFileSelect = useCallback((file: File) => {
         if (!ACCEPTED_TYPES.includes(file.type)) {
-            alert('Please select a valid image file (JPEG, PNG, WebP, or GIF).')
+            alert(`Please select a valid image file ${FILE_LABELS.join(',')}.`)
             return
         }
         if (file.size > MAX_SIZE_MB * 1024 * 1024) {
@@ -45,18 +48,8 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
     }, [])
 
     const handleDrop = useCallback(
-        (e: React.DragEvent) => {
-            e.preventDefault()
-            setDragOver(false)
-            const file = e.dataTransfer.files[0]
-            if (file) handleFileSelect(file)
-        },
-        [handleFileSelect]
-    )
-
-    const handleInputChange = useCallback(
-        (e: React.ChangeEvent<HTMLInputElement>) => {
-            const file = e.target.files?.[0]
+        (acceptedFiles: File[]) => {
+            const file = acceptedFiles[0]
             if (file) handleFileSelect(file)
         },
         [handleFileSelect]
@@ -71,9 +64,9 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
         if (!selectedFile) return
 
         uploadMutation.mutate(selectedFile, {
-            onSuccess: (data) => {
+            onSuccess: () => {
                 clearSelection()
-                onUploadSuccess?.(data)
+                onUploadSuccess?.()
             },
         })
     }
@@ -92,41 +85,42 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
             </CardHeader>
             <CardContent>
                 {!preview ? (
-                    <div
-                        className={`cursor-pointer rounded-lg border-2 border-dashed p-8 text-center transition-colors ${
-                            dragOver
-                                ? 'border-primary bg-primary/5'
-                                : 'border-muted-foreground/30 hover:border-primary/50'
-                        }`}
-                        onDragOver={(e) => {
-                            e.preventDefault()
-                            setDragOver(true)
-                        }}
+                    <Dropzone
+                        accept={DROPZONE_ACCEPT}
+                        onDragOver={() => setDragOver(true)}
                         onDragLeave={() => setDragOver(false)}
                         onDrop={handleDrop}
-                        onClick={() =>
-                            document.getElementById('file-input')?.click()
-                        }
+                        multiple={false}
                     >
-                        <Upload className="text-muted-foreground mx-auto mb-3 h-10 w-10" />
-                        <p className="text-sm font-medium">
-                            Drag & drop your photo here, or click to browse
-                        </p>
-                        <p className="text-muted-foreground mt-1 text-xs">
-                            JPEG, PNG, WebP, or GIF up to {MAX_SIZE_MB}MB
-                        </p>
-                        <input
-                            id="file-input"
-                            type="file"
-                            accept={ACCEPTED_TYPES.join(',')}
-                            className="hidden"
-                            onChange={handleInputChange}
-                        />
-                    </div>
+                        {({ getRootProps, getInputProps }) => (
+                            <section
+                                className={`cursor-pointer rounded-lg border-2 border-dashed p-8 text-center transition-colors ${
+                                    dragOver
+                                        ? 'border-accent bg-primary/5'
+                                        : 'border-muted-foreground/30 hover:border-accent/50'
+                                }`}
+                            >
+                                <div {...getRootProps()}>
+                                    <input {...getInputProps()} />
+                                    <Upload className="text-muted-foreground mx-auto mb-3 h-10 w-10" />
+                                    <p className="text-sm font-medium">
+                                        Drag & drop your photo here, or click to
+                                        browse
+                                    </p>
+                                    <p className="text-muted-foreground mt-1 text-xs">
+                                        JPEG, PNG, WebP, or GIF up to{' '}
+                                        {MAX_SIZE_MB}MB
+                                    </p>
+                                </div>
+                            </section>
+                        )}
+                    </Dropzone>
                 ) : (
                     <div className="space-y-4">
                         <div className="relative">
                             <Image
+                                width={800}
+                                height={600}
                                 src={preview}
                                 alt="Preview"
                                 className="max-h-64 w-full rounded-lg border object-cover"

@@ -6,8 +6,7 @@
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-    --font-sans: var(--font-nunito);
-    --font-mono: var(--font-geist-mono);
+    --font-sans: var(--font-plus-jakarta-sans);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -57,20 +56,20 @@
     --radius: 0.5rem;
 
     /* --- BRAND PALETTE --- */
-    /* #FF9EAA - Cotton Candy (Accents/Headers) */
+    /* #FF9EAA - Cotton Candy (Buttons/Accents/Borders) */
     --brand-pink: oklch(0.77 0.14 18);
 
     /* #FFBF00 - Honey Amber (Buttons/Primary) */
     --brand-amber: oklch(0.82 0.19 84);
 
-    /* #4B3621 - Espresso (Text/Borders) */
+    /* #4B3621 - Espresso (Text/Headers) */
     --brand-espresso: oklch(0.34 0.05 48);
 
     /* #FFF8E7 - Dough/Cream (Backgrounds) */
     --brand-dough: oklch(0.98 0.02 95);
 
     /* #FFFDF5 - Milk/White (Cards) */
-    --brand-milk: oklch(0.99 0.01 95);
+    --brand-milk: oklch(99.98% 0 91.5);
 
     /* #FF6B6B - Spicy Chili (Errors) */
     --brand-chili: oklch(0.7 0.21 23);
@@ -109,7 +108,7 @@
     --destructive-foreground: var(--brand-milk);
 
     /* Borders: Espresso (Crucial for Pixel Art) */
-    --border: var(--brand-espresso);
+    --border: var(--brand-pink);
     --input: var(--brand-espresso);
     --ring: var(--brand-amber);
 

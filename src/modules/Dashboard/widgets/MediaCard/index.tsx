@@ -79,6 +79,8 @@ export function MediaCard({ media, onDeleteSuccess }: MediaCardProps) {
         <Card className="overflow-hidden">
             <div className="relative">
                 <Image
+                    width={800}
+                    height={600}
                     src={media.fileUrl}
                     alt={media.title ?? 'Uploaded dish'}
                     className="h-48 w-full object-cover"

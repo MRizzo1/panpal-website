@@ -11,26 +11,8 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from '@/widgets/sidebar'
-
-interface NavItem {
-    href: string
-    label: string
-    icon: React.ReactNode
-}
-
-const navItems: NavItem[] = [
-    {
-        href: '/gallery',
-        label: 'Gallery',
-        icon: <Images className="h-4 w-4" />,
-    },
-    {
-        href: '/dashboard',
-        label: 'Upload',
-        icon: <Upload className="h-4 w-4" />,
-    },
-]
+} from '@/widgets/Sidebar'
+import { navItems } from '../../utils/menu'
 
 export function Sidebar() {
     const pathname = usePathname()

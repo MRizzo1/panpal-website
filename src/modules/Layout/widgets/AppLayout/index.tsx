@@ -2,7 +2,7 @@
 
 import { Header } from '../Header'
 import { Sidebar } from '../Sidebar'
-import { SidebarProvider, SidebarInset } from '@/widgets/sidebar'
+import { SidebarProvider, SidebarInset } from '@/widgets/Sidebar'
 
 interface AppLayoutProps {
     children: React.ReactNode

@@ -72,94 +72,82 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
     }
 
     return (
-        <Card>
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                    <Upload className="h-5 w-5" />
-                    Upload Your Dish
-                </CardTitle>
-                <CardDescription>
-                    Take a photo of your cooking and get instant AI feedback on
-                    your technique!
-                </CardDescription>
-            </CardHeader>
-            <CardContent>
-                {!preview ? (
-                    <Dropzone
-                        accept={DROPZONE_ACCEPT}
-                        onDragOver={() => setDragOver(true)}
-                        onDragLeave={() => setDragOver(false)}
-                        onDrop={handleDrop}
-                        multiple={false}
-                    >
-                        {({ getRootProps, getInputProps }) => (
-                            <section
-                                className={`cursor-pointer rounded-lg border-2 border-dashed p-8 text-center transition-colors ${
-                                    dragOver
-                                        ? 'border-accent bg-primary/5'
-                                        : 'border-muted-foreground/30 hover:border-accent/50'
-                                }`}
-                            >
-                                <div {...getRootProps()}>
-                                    <input {...getInputProps()} />
-                                    <Upload className="text-muted-foreground mx-auto mb-3 h-10 w-10" />
-                                    <p className="text-sm font-medium">
-                                        Drag & drop your photo here, or click to
-                                        browse
-                                    </p>
-                                    <p className="text-muted-foreground mt-1 text-xs">
-                                        JPEG, PNG, WebP, or GIF up to{' '}
-                                        {MAX_SIZE_MB}MB
-                                    </p>
-                                </div>
-                            </section>
-                        )}
-                    </Dropzone>
-                ) : (
-                    <div className="space-y-4">
-                        <div className="relative">
-                            <Image
-                                width={800}
-                                height={600}
-                                src={preview}
-                                alt="Preview"
-                                className="max-h-64 w-full rounded-lg border object-cover"
-                            />
-                            <button
-                                onClick={clearSelection}
-                                className="bg-background/80 hover:bg-background absolute top-2 right-2 rounded-full p-1"
-                            >
-                                <X className="h-4 w-4" />
-                            </button>
-                        </div>
-                        <p className="text-muted-foreground truncate text-sm">
-                            {selectedFile?.name}
-                        </p>
-                        <Button
-                            onClick={handleUpload}
-                            disabled={uploadMutation.isPending}
-                            className="w-full"
+        <div>
+            {!preview ? (
+                <Dropzone
+                    accept={DROPZONE_ACCEPT}
+                    onDragOver={() => setDragOver(true)}
+                    onDragLeave={() => setDragOver(false)}
+                    onDrop={handleDrop}
+                    multiple={false}
+                >
+                    {({ getRootProps, getInputProps }) => (
+                        <section
+                            className={`bg-uploader cursor-pointer rounded-lg border-3 border-dashed p-8 text-center transition-colors ${
+                                dragOver
+                                    ? 'border-accent bg-primary/5'
+                                    : 'border-muted-foreground/30 hover:border-accent/50'
+                            }`}
                         >
-                            {uploadMutation.isPending ? (
-                                <>
-                                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    Uploading & Analyzing...
-                                </>
-                            ) : (
-                                <>
-                                    <Upload className="mr-2 h-4 w-4" />
-                                    Upload & Get Feedback
-                                </>
-                            )}
-                        </Button>
-                        {uploadMutation.isError && (
-                            <p className="text-destructive text-center text-sm">
-                                Upload failed. Please try again.
-                            </p>
-                        )}
+                            <div {...getRootProps()}>
+                                <input {...getInputProps()} />
+                                <Upload className="text-muted-foreground mx-auto h-10 w-10" />
+                                <p className="text-sm font-medium">
+                                    Drag & drop your photo here, or click to
+                                    browse
+                                </p>
+                                <p className="text-muted-foreground mt-1 text-xs">
+                                    JPEG, PNG, WebP, or GIF up to {MAX_SIZE_MB}
+                                    MB
+                                </p>
+                            </div>
+                        </section>
+                    )}
+                </Dropzone>
+            ) : (
+                <div className="space-y-4">
+                    <div className="relative">
+                        <Image
+                            width={800}
+                            height={600}
+                            src={preview}
+                            alt="Preview"
+                            className="max-h-64 w-full rounded-lg border object-cover"
+                        />
+                        <button
+                            onClick={clearSelection}
+                            className="bg-background/80 hover:bg-background absolute top-2 right-2 rounded-full p-1"
+                        >
+                            <X className="h-4 w-4" />
+                        </button>
                     </div>
-                )}
-            </CardContent>
-        </Card>
+                    <p className="text-muted-foreground truncate text-sm">
+                        {selectedFile?.name}
+                    </p>
+                    <Button
+                        onClick={handleUpload}
+                        disabled={uploadMutation.isPending}
+                        className="w-full"
+                    >
+                        {uploadMutation.isPending ? (
+                            <>
+                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                Uploading & Analyzing...
+                            </>
+                        ) : (
+                            <>
+                                <Upload className="mr-2 h-4 w-4" />
+                                Upload & Get Feedback
+                            </>
+                        )}
+                    </Button>
+                    {uploadMutation.isError && (
+                        <p className="text-destructive text-center text-sm">
+                            Upload failed. Please try again.
+                        </p>
+                    )}
+                </div>
+            )}
+        </div>
     )
 }

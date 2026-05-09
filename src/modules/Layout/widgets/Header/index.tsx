@@ -22,7 +22,7 @@ export function Header() {
         'Chef'
 
     return (
-        <header className="bg-card border-b">
+        <header className="bg-card">
             <div className="container mx-auto flex items-center justify-between px-4 py-4">
                 <div className="flex items-center gap-2">
                     <ChefHat className="text-primary h-7 w-7" />

@@ -65,19 +65,27 @@
     /* #4B3621 - Espresso (Text/Headers) */
     --brand-espresso: oklch(0.34 0.05 48);
 
-    /* #FFF8E7 - Dough/Cream (Backgrounds) */
-    --brand-dough: oklch(0.98 0.02 95);
+    /* #FFF9EC - Dough/Cream (Backgrounds) */
+    --brand-dough: oklch(0.9832 0.0183 86.15);
+
+    /* #FAF3E2 - Dough Dark (Sidebar) */
+    --brand-dough-dark: oklch(0.965 0.0236 88.23);
 
     /* #FFFDF5 - Milk/White (Cards) */
-    --brand-milk: oklch(99.98% 0 91.5);
+    --brand-milk: oklch(0.9945 0.0057 84.57);
 
     /* #FF6B6B - Spicy Chili (Errors) */
     --brand-chili: oklch(0.7 0.21 23);
+
+    /* #944652 - Raspberry (Dark accent) */
+    --brand-raspberry: oklch(0.4965 0.1054 12.08);
 
     /* --- SYSTEM MAPPING --- */
 
     /* Background: Dough Cream */
     --background: var(--brand-dough);
+    /* Background: Milk White */
+    --background-secondary: var(--brand-milk);
     /* Text: Espresso Brown */
     --foreground: var(--brand-espresso);
 
@@ -86,6 +94,9 @@
     --card-foreground: var(--brand-espresso);
     --popover: var(--brand-milk);
     --popover-foreground: var(--brand-espresso);
+
+    /* Uploader */
+    --uploader: var(--brand-dough-dark);
 
     /* Primary Action: Honey Amber (Buttons) */
     --primary: var(--brand-amber);
@@ -107,8 +118,8 @@
     --destructive: var(--brand-chili);
     --destructive-foreground: var(--brand-milk);
 
-    /* Borders: Espresso (Crucial for Pixel Art) */
-    --border: var(--brand-pink);
+    /* Borders: Pink */
+    --border: var(--brand-espresso);
     --input: var(--brand-espresso);
     --ring: var(--brand-amber);
 
@@ -120,11 +131,11 @@
     --chart-5: oklch(0.7 0.21 23); /* Chili Red */
 
     /* Sidebar */
-    --sidebar: var(--brand-dough);
+    --sidebar: var(--brand-dough-dark);
     --sidebar-foreground: var(--brand-espresso);
     --sidebar-primary: var(--brand-amber);
     --sidebar-primary-foreground: var(--brand-espresso);
-    --sidebar-accent: var(--brand-pink);
+    --sidebar-accent: var(--brand-milk);
     --sidebar-accent-foreground: var(--brand-espresso);
     --sidebar-border: var(--brand-espresso);
     --sidebar-ring: var(--brand-amber);

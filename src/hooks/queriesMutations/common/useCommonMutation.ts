@@ -108,7 +108,7 @@ export function createMutationHook<TData, TVariables, TError = unknown>(
             onSuccess: (
                 data: TData,
                 variables: TVariables,
-                context:
+                _context:
                     | OptimisticUpdateContext<TData, TVariables, TError>
                     | undefined
             ) => {
@@ -148,7 +148,7 @@ export function createMutationHook<TData, TVariables, TError = unknown>(
                         )
                     } else {
                         // Default rollback: restore all previous data
-                        context.previousData.forEach(({ queryKey, data }) => {
+                        context.previousData.forEach(({ data }) => {
                             data.forEach(([key, value]) => {
                                 queryClient.setQueryData(key, value)
                             })

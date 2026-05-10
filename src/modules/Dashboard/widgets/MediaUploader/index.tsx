@@ -1,18 +1,11 @@
 'use client'
 
+import Image from 'next/image'
 import { useCallback, useState } from 'react'
 import { Upload, X, Loader2 } from 'lucide-react'
-import { Button } from '@/widgets/Button'
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from '@/widgets/Card'
 import Dropzone from 'react-dropzone'
+import { Button } from '@/widgets/Button'
 import { useUploadMedia } from '@/hooks/queriesMutations/media/useUploadMedia'
-import Image from 'next/image'
 import {
     ACCEPTED_TYPES,
     DROPZONE_ACCEPT,
@@ -114,12 +107,15 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                             alt="Preview"
                             className="max-h-64 w-full rounded-lg border object-cover"
                         />
-                        <button
+                        <Button
                             onClick={clearSelection}
+                            variant="ghost"
+                            size="icon"
                             className="bg-background/80 hover:bg-background absolute top-2 right-2 rounded-full p-1"
+                            aria-label="Remove selected image"
                         >
                             <X className="h-4 w-4" />
-                        </button>
+                        </Button>
                     </div>
                     <p className="text-muted-foreground truncate text-sm">
                         {selectedFile?.name}

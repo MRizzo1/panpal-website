@@ -159,11 +159,10 @@ async function fetchRequest<T>(
             let responseData = undefined
             try {
                 responseData = await response.clone().json()
-            } catch (error) {
+            } catch {
                 try {
                     responseData = await response.clone().text()
-                } catch (textError) {
-                    // If both fail, just use undefined
+                } catch {
                     responseData = undefined
                 }
             }

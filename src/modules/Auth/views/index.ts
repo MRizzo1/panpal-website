@@ -1,1 +1,1 @@
-export { LoginView } from "./LoginView";
+export { LoginView } from './LoginView'

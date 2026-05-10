@@ -1,2 +1,2 @@
-export { default as validate } from "./validate";
-export * from "./fields";
+export { default as validate } from './validate'
+export * from './fields'

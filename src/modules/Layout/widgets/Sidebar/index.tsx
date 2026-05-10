@@ -2,7 +2,6 @@
 
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Images, Upload } from 'lucide-react'
 import {
     Sidebar as ShadcnSidebar,
     SidebarContent,

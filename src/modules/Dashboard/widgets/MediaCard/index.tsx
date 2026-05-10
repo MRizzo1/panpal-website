@@ -29,24 +29,30 @@ interface MediaCardProps {
 }
 
 function StatusBadge({ status }: { status: MediaResponse['status'] }) {
+    const baseChip =
+        'border-foreground inline-flex items-center gap-1 rounded-full border-2 px-2 py-1 text-xs font-semibold'
     switch (status) {
         case 'PENDING':
             return (
-                <span className="bg-primary/20 text-primary-foreground inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium">
+                <span className={`${baseChip} bg-primary/20 text-foreground`}>
                     <Clock className="h-3 w-3 animate-pulse" />
                     Analyzing...
                 </span>
             )
         case 'COMPLETED':
             return (
-                <span className="inline-flex items-center gap-1 rounded bg-green-100 px-2 py-1 text-xs font-medium text-green-800">
+                <span
+                    className={`${baseChip} animate-pop-in bg-green-100 text-green-800`}
+                >
                     <CheckCircle className="h-3 w-3" />
                     Complete
                 </span>
             )
         case 'FAILED':
             return (
-                <span className="bg-destructive/20 text-destructive inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium">
+                <span
+                    className={`${baseChip} bg-destructive/20 text-destructive`}
+                >
                     <XCircle className="h-3 w-3" />
                     Failed
                 </span>
@@ -86,7 +92,7 @@ export function MediaCard({ media, onDeleteSuccess }: MediaCardProps) {
                     className="h-48 w-full object-cover"
                 />
                 {media.isDangerous && (
-                    <div className="bg-destructive text-destructive-foreground absolute top-2 left-2 flex items-center gap-1 rounded px-2 py-1 text-xs font-medium">
+                    <div className="bg-destructive text-destructive-foreground border-foreground animate-wiggle absolute top-2 left-2 flex items-center gap-1 rounded-full border-2 px-2 py-1 text-xs font-semibold">
                         <AlertTriangle className="h-3 w-3" />
                         Safety Warning
                     </div>

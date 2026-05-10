@@ -5,7 +5,7 @@ import { LoginHeader } from '../LoginHeader'
 
 export function LoginForm() {
     return (
-        <div className="h-full w-full max-w-md">
+        <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-8">
             <LoginHeader />
             <MainLoginCard />
         </div>

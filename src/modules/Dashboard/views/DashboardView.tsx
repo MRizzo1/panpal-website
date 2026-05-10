@@ -33,9 +33,13 @@ export function DashboardView() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-2xl font-bold">Upload</h1>
-                <p className="text-muted-foreground text-sm">
-                    Upload a photo of your dish for AI analysis
+                <h1 className="text-2xl font-extrabold tracking-tight">
+                    <span className="bg-secondary/60 relative inline-block px-1">
+                        Upload
+                    </span>
+                </h1>
+                <p className="text-muted-foreground mt-2 text-sm">
+                    Snap a photo of your dish for a friendly AI taste-test.
                 </p>
             </div>
             <MediaUploader onUploadSuccess={handleUploadSuccess} />

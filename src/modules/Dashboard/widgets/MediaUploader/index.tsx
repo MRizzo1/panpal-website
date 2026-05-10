@@ -76,16 +76,20 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                 >
                     {({ getRootProps, getInputProps }) => (
                         <section
-                            className={`bg-uploader cursor-pointer rounded-lg border-3 border-dashed p-8 text-center transition-colors ${
+                            className={`bg-uploader cursor-pointer rounded-2xl border-2 border-dashed p-10 text-center transition-all duration-200 ${
                                 dragOver
-                                    ? 'border-accent bg-primary/5'
-                                    : 'border-muted-foreground/30 hover:border-accent/50'
+                                    ? 'border-foreground bg-primary/20 animate-wiggle'
+                                    : 'border-foreground/40 hover:border-foreground hover:bg-primary/10 hover:-translate-y-0.5'
                             }`}
                         >
                             <div {...getRootProps()}>
                                 <input {...getInputProps()} />
-                                <Upload className="text-muted-foreground mx-auto h-10 w-10" />
-                                <p className="text-sm font-medium">
+                                <Upload
+                                    className={`text-foreground mx-auto h-10 w-10 transition-transform ${
+                                        dragOver ? 'scale-110' : ''
+                                    }`}
+                                />
+                                <p className="mt-3 text-sm font-semibold">
                                     Drag & drop your photo here, or click to
                                     browse
                                 </p>
@@ -99,19 +103,19 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                 </Dropzone>
             ) : (
                 <div className="space-y-4">
-                    <div className="relative">
+                    <div className="border-foreground shadow-stamp relative overflow-hidden rounded-2xl border-2">
                         <Image
                             width={800}
                             height={600}
                             src={preview}
                             alt="Preview"
-                            className="max-h-64 w-full rounded-lg border object-cover"
+                            className="max-h-64 w-full object-cover"
                         />
                         <Button
                             onClick={clearSelection}
                             variant="ghost"
                             size="icon"
-                            className="bg-background/80 hover:bg-background absolute top-2 right-2 rounded-full p-1"
+                            className="bg-background/90 hover:bg-background absolute top-2 right-2 rounded-full p-1"
                             aria-label="Remove selected image"
                         >
                             <X className="h-4 w-4" />

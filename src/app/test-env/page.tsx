@@ -8,7 +8,7 @@ export default function TestEnvPage() {
         AUTH0_SECRET: process.env.AUTH0_SECRET ? '***SET***' : undefined,
         APP_BASE_URL: process.env.APP_BASE_URL,
         AUTH0_AUDIENCE: process.env.AUTH0_AUDIENCE,
-        NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+        API_URL: process.env.API_URL,
     }
 
     return (

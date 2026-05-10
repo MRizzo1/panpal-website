@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PanPal Website
+
+PanPal is an AI-powered cooking helper. This repository is the Next.js App Router frontend that authenticates users, uploads food media, surfaces AI-assisted analysis, and lets users revisit previous uploads in a gallery. It pairs with the [`panpal-service`](../panpal-service) Spring Boot backend.
+
+See [`stack.md`](./stack.md) for product, stack, and convention details.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and start the dev server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The backend service must be reachable at `API_URL` (defaults to `http://localhost:8080`). To run it locally, see the README in `panpal-service`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment Variables
 
-## Learn More
+Create `.env.local` at the repo root with:
 
-To learn more about Next.js, take a look at the following resources:
+| Variable              | Required | Purpose                                                                      |
+| --------------------- | -------- | ---------------------------------------------------------------------------- |
+| `AUTH0_DOMAIN`        | yes      | Auth0 tenant domain.                                                         |
+| `AUTH0_CLIENT_ID`     | yes      | Auth0 application client ID.                                                 |
+| `AUTH0_CLIENT_SECRET` | yes      | Auth0 application client secret.                                             |
+| `AUTH0_SECRET`        | yes      | 32+ byte secret used to encrypt the session cookie.                          |
+| `APP_BASE_URL`        | yes      | Public URL of this app (e.g. `http://localhost:3000`).                       |
+| `AUTH0_AUDIENCE`      | yes      | Auth0 API audience expected by `panpal-service` (e.g. `http://panpal.auth`). |
+| `API_URL`             | yes      | Backend base URL. Server-only; do not prefix with `NEXT_PUBLIC_`.            |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Notes:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `API_URL` is read only inside Next route handlers under `src/app/api/*` and is intentionally not exposed to the browser bundle. The browser always talks to same-origin `/api/*` routes, which forward to the backend with a Bearer access token from Auth0.
+- Auth0 routes (`/auth/login`, `/auth/callback`, `/auth/logout`, `/auth/profile`) are mounted by the Next 16 proxy file at [`src/proxy.ts`](./src/proxy.ts).
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `npm run dev` — start the dev server.
+- `npm run build` — production build.
+- `npm run start` — run the production build.
+- `npm run lint` / `npm run lint:fix` — ESLint.
+- `npm run format` / `npm run format:check` — Prettier.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Layout
+
+```text
+src/app        Pages, layouts, and Next.js route handlers.
+src/modules    Feature modules (Auth, Dashboard, Gallery, AnalysisDetail, Layout).
+src/widgets    Reusable UI primitives (shadcn-flavored).
+src/services   API client services consumed by hooks.
+src/hooks      TanStack Query hooks and helpers.
+src/lib        Auth0 client, stores, and utilities.
+src/types      Shared TypeScript types.
+src/styles     Global styles.
+docs/          Decisions, features, plans, and knowledge notes.
+```

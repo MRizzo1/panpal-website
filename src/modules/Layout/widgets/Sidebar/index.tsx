@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
+import { cn } from '@/lib/utils'
 import {
     Sidebar as ShadcnSidebar,
     SidebarContent,
@@ -33,6 +34,12 @@ export function Sidebar() {
                                         <SidebarMenuButton
                                             asChild
                                             isActive={isActive}
+                                            className={cn(
+                                                'transition-transform duration-150 ease-out',
+                                                isActive
+                                                    ? 'bg-primary text-primary-foreground border-foreground shadow-stamp-sm hover:bg-primary border-2 font-semibold'
+                                                    : 'hover:translate-x-0.5'
+                                            )}
                                         >
                                             <Link href={item.href}>
                                                 {item.icon}

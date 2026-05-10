@@ -18,6 +18,8 @@ import {
     XCircle,
     AlertTriangle,
     Star,
+    CookingPot,
+    UtensilsCrossed,
 } from 'lucide-react'
 import Image from 'next/image'
 import MediaResponse from '@/types/Media/MediaResponse.type'
@@ -26,24 +28,32 @@ function GalleryCard({ media }: { media: MediaResponse }) {
     const router = useRouter()
 
     const renderStatusBadge = () => {
+        const baseChip =
+            'border-foreground inline-flex items-center gap-1 rounded-full border-2 px-2 py-1 text-xs font-semibold'
         switch (media.status) {
             case 'PENDING':
                 return (
-                    <span className="bg-primary/20 text-primary-foreground inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium">
+                    <span
+                        className={`${baseChip} bg-primary/20 text-foreground`}
+                    >
                         <Clock className="h-3 w-3 animate-pulse" />
                         Analyzing
                     </span>
                 )
             case 'COMPLETED':
                 return (
-                    <span className="inline-flex items-center gap-1 rounded bg-green-100 px-2 py-1 text-xs font-medium text-green-800">
+                    <span
+                        className={`${baseChip} animate-pop-in bg-green-100 text-green-800`}
+                    >
                         <CheckCircle className="h-3 w-3" />
                         Complete
                     </span>
                 )
             case 'FAILED':
                 return (
-                    <span className="bg-destructive/20 text-destructive inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium">
+                    <span
+                        className={`${baseChip} bg-destructive/20 text-destructive`}
+                    >
                         <XCircle className="h-3 w-3" />
                         Failed
                     </span>
@@ -67,7 +77,7 @@ function GalleryCard({ media }: { media: MediaResponse }) {
 
     return (
         <Card
-            className="hover:shadow-primary/10 cursor-pointer overflow-hidden transition-all duration-200 ease-out hover:scale-[1.02] hover:shadow-lg"
+            className="cursor-pointer overflow-hidden hover:-translate-y-1 hover:rotate-[-1deg]"
             onClick={() => router.push(`/analysis/${media.id}`)}
         >
             <div className="relative">
@@ -78,8 +88,14 @@ function GalleryCard({ media }: { media: MediaResponse }) {
                     height={300}
                     className="h-40 w-full object-cover"
                 />
+                {media.status === 'PENDING' && (
+                    <div
+                        aria-hidden
+                        className="animate-shimmer-soft pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,transparent_30%,var(--brand-amber)/0.35_50%,transparent_70%)] bg-[length:200%_100%]"
+                    />
+                )}
                 {media.isDangerous && (
-                    <div className="bg-destructive text-destructive-foreground absolute top-2 left-2 flex items-center gap-1 rounded px-2 py-1 text-xs font-medium">
+                    <div className="bg-destructive text-destructive-foreground border-foreground animate-wiggle absolute top-2 left-2 flex items-center gap-1 rounded-full border-2 p-1.5 text-xs font-medium">
                         <AlertTriangle className="h-3 w-3" />
                     </div>
                 )}
@@ -133,9 +149,13 @@ export function GalleryView() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-2xl font-bold">Gallery</h1>
-                <p className="text-muted-foreground text-sm">
-                    All your analyzed dishes
+                <h1 className="text-2xl font-extrabold tracking-tight">
+                    <span className="bg-secondary/60 relative inline-block px-1">
+                        Gallery
+                    </span>
+                </h1>
+                <p className="text-muted-foreground mt-2 text-sm">
+                    All the dishes you have shared with PanPal.
                 </p>
             </div>
 
@@ -144,7 +164,7 @@ export function GalleryView() {
                     {[1, 2, 3, 4].map((i) => (
                         <div
                             key={i}
-                            className="bg-muted h-52 animate-pulse rounded-lg"
+                            className="bg-muted border-foreground/20 h-52 animate-pulse rounded-2xl border-2"
                         />
                     ))}
                 </div>
@@ -156,10 +176,16 @@ export function GalleryView() {
                 </div>
             ) : (
                 <div className="text-muted-foreground py-16 text-center">
-                    <ChefHat className="mx-auto mb-4 h-16 w-16 opacity-50" />
-                    <p className="text-lg font-medium">No dishes yet!</p>
+                    <div className="mb-4 flex items-center justify-center gap-3">
+                        <UtensilsCrossed className="text-secondary h-10 w-10 -rotate-12 opacity-60" />
+                        <ChefHat className="text-foreground animate-bounce-soft h-16 w-16 opacity-80" />
+                        <CookingPot className="text-primary h-10 w-10 rotate-12 opacity-60" />
+                    </div>
+                    <p className="text-foreground text-lg font-semibold">
+                        No dishes yet!
+                    </p>
                     <p className="text-sm">
-                        Upload a photo of your cooking to get started.
+                        Upload your first plate to get started.
                     </p>
                 </div>
             )}

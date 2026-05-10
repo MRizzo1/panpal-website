@@ -24,6 +24,7 @@ import {
     CheckCircle,
     XCircle,
     ArrowLeft,
+    Leaf,
 } from 'lucide-react'
 import Image from 'next/image'
 
@@ -82,24 +83,32 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
     }
 
     const renderStatusBadge = () => {
+        const baseChip =
+            'border-foreground inline-flex items-center gap-1 rounded-full border-2 px-3 py-1.5 text-sm font-semibold'
         switch (media.status) {
             case 'PENDING':
                 return (
-                    <span className="bg-primary/20 text-primary-foreground inline-flex items-center gap-1 rounded px-3 py-1.5 text-sm font-medium">
+                    <span
+                        className={`${baseChip} bg-primary/20 text-foreground`}
+                    >
                         <Clock className="h-4 w-4 animate-pulse" />
                         Analyzing...
                     </span>
                 )
             case 'COMPLETED':
                 return (
-                    <span className="inline-flex items-center gap-1 rounded bg-green-100 px-3 py-1.5 text-sm font-medium text-green-800">
+                    <span
+                        className={`${baseChip} animate-pop-in bg-green-100 text-green-800`}
+                    >
                         <CheckCircle className="h-4 w-4" />
                         Complete
                     </span>
                 )
             case 'FAILED':
                 return (
-                    <span className="bg-destructive/20 text-destructive inline-flex items-center gap-1 rounded px-3 py-1.5 text-sm font-medium">
+                    <span
+                        className={`${baseChip} bg-destructive/20 text-destructive`}
+                    >
                         <XCircle className="h-4 w-4" />
                         Failed
                     </span>
@@ -133,13 +142,15 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                     <ArrowLeft className="mr-1 h-4 w-4" />
                     Back
                 </Button>
-                <h1 className="text-2xl font-bold">
-                    {media.title ?? 'Analysis Details'}
+                <h1 className="text-2xl font-extrabold tracking-tight">
+                    <span className="bg-secondary/60 relative inline-block px-1">
+                        {media.title ?? 'Analysis Details'}
+                    </span>
                 </h1>
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
-                <Card className="overflow-hidden">
+                <Card className="overflow-hidden p-0">
                     <div className="relative">
                         <Image
                             src={media.fileUrl}
@@ -149,7 +160,7 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                             className="h-auto w-full object-cover"
                         />
                         {media.isDangerous && (
-                            <div className="bg-destructive text-destructive-foreground absolute top-4 left-4 flex items-center gap-2 rounded px-3 py-2 text-sm font-medium">
+                            <div className="bg-destructive text-destructive-foreground border-foreground animate-wiggle absolute top-4 left-4 flex items-center gap-2 rounded-full border-2 px-3 py-2 text-sm font-semibold">
                                 <AlertTriangle className="h-4 w-4" />
                                 Safety Warning
                             </div>
@@ -160,7 +171,7 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                 <div className="space-y-4">
                     <Card>
                         <CardHeader>
-                            <div className="flex items-start justify-between">
+                            <div className="flex items-start justify-between gap-3">
                                 <div>
                                     <CardTitle className="text-xl">
                                         {media.title ?? 'Processing...'}
@@ -185,8 +196,8 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                             {media.status === 'COMPLETED' && (
                                 <>
                                     {media.score !== null && (
-                                        <div>
-                                            <h3 className="text-muted-foreground mb-2 text-sm font-medium">
+                                        <div className="bg-primary/10 border-foreground shadow-stamp-sm animate-pop-in rounded-xl border-2 p-4">
+                                            <h3 className="text-foreground mb-2 text-sm font-semibold">
                                                 Score
                                             </h3>
                                             {renderStars(media.score)}
@@ -194,7 +205,8 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                                     )}
                                     {media.advice && (
                                         <div>
-                                            <h3 className="text-muted-foreground mb-2 text-sm font-medium">
+                                            <h3 className="text-foreground mb-2 flex items-center gap-1.5 text-sm font-semibold">
+                                                <Leaf className="text-secondary h-4 w-4" />
                                                 AI Feedback
                                             </h3>
                                             <p className="leading-relaxed">
@@ -234,10 +246,9 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                             Re-analyze
                         </Button>
                         <Button
-                            variant="outline"
+                            variant="destructive"
                             onClick={handleDelete}
                             disabled={isLoading}
-                            className="text-destructive hover:text-destructive"
                         >
                             {deleteMutation.isPending ? (
                                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

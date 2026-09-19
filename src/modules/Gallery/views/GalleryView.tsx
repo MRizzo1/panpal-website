@@ -3,7 +3,7 @@
 import { ChefHat, CookingPot, UtensilsCrossed } from 'lucide-react'
 
 import { useAuthGuard } from '@/hooks/use-auth-guard'
-import { useListMedia } from '@/hooks/queriesMutations/media/use-list-media'
+import { useListMedia } from '@/hooks/queriesMutations/media/use-media-queries'
 
 import { GalleryCard } from '../widgets/GalleryCard'
 

@@ -58,6 +58,7 @@ src/modules/<Module>/
 - Keep route handlers thin: parse, validate, authorize, call shared logic, return response.
 - Avoid large mixed-concern files. Split when a file contains multiple components, constants, helpers, and data transformation logic.
 - Services live under `src/lib/services/`, not a top-level `src/services/`.
+- TanStack hooks grouped by domain: `src/hooks/queriesMutations/<domain>/use-<domain>-queries.ts` and `use-<domain>-mutations.ts`.
 - Query key constants live in `src/hooks/queriesMutations/<domain>/constants.ts`.
 - Auth0 client SDK: use `@auth0/nextjs-auth0/client` in client components, never `@auth0/nextjs-auth0`.
 - Auth0 middleware: `src/proxy.ts` is the Auth0 middleware entry point (not `middleware.ts`).

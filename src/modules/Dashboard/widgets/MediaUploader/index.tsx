@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react'
 import { Upload, X, Loader2 } from 'lucide-react'
 import Dropzone from 'react-dropzone'
 import { Button } from '@/widgets/Button'
-import { useUploadMedia } from '@/hooks/queriesMutations/media/use-upload-media'
+import { useUploadMedia } from '@/hooks/queriesMutations/media/use-media-mutations'
 import {
     ACCEPTED_TYPES,
     DROPZONE_ACCEPT,

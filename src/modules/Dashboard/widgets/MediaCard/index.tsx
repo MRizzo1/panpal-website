@@ -3,8 +3,10 @@
 import Image from 'next/image'
 import { Loader2, RefreshCw, Trash2, AlertTriangle } from 'lucide-react'
 
-import { useReanalyzeMedia } from '@/hooks/queriesMutations/media/use-reanalyze-media'
-import { useDeleteMedia } from '@/hooks/queriesMutations/media/use-delete-media'
+import {
+    useReanalyzeMedia,
+    useDeleteMedia,
+} from '@/hooks/queriesMutations/media/use-media-mutations'
 import { Button } from '@/widgets/Button'
 import {
     Card,

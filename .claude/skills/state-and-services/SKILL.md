@@ -31,6 +31,23 @@ Rules:
 - Return predictable response shapes.
 - Avoid leaking internal provider errors to the client.
 
+## TanStack Hook File Organization
+
+Group TanStack Query hooks by domain into two files per domain folder:
+
+- `use-<domain>-queries.ts` — all query hooks for that domain.
+- `use-<domain>-mutations.ts` — all mutation hooks for that domain.
+- `constants.ts` — query key constants.
+
+Do not create one file per hook. Keep all domain queries together and all domain mutations together.
+
+```text
+src/hooks/queriesMutations/<domain>/
+  use-<domain>-queries.ts
+  use-<domain>-mutations.ts
+  constants.ts
+```
+
 ## HTTP Helpers
 
 - Reuse `src/lib/httpClient` and common query/mutation helpers when they fit.

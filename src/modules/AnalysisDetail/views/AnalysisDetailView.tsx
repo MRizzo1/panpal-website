@@ -12,9 +12,11 @@ import {
 } from 'lucide-react'
 
 import { useAuthGuard } from '@/hooks/use-auth-guard'
-import { useGetMedia } from '@/hooks/queriesMutations/media/use-get-media'
-import { useReanalyzeMedia } from '@/hooks/queriesMutations/media/use-reanalyze-media'
-import { useDeleteMedia } from '@/hooks/queriesMutations/media/use-delete-media'
+import { useGetMedia } from '@/hooks/queriesMutations/media/use-media-queries'
+import {
+    useReanalyzeMedia,
+    useDeleteMedia,
+} from '@/hooks/queriesMutations/media/use-media-mutations'
 import { Button } from '@/widgets/Button'
 import {
     Card,

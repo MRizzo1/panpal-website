@@ -9,15 +9,17 @@ loaded_when: Creating or renaming files, components, types, hooks, constants, co
 
 ## File And Folder Naming
 
-| Kind                  | Convention                                                    | Example                   |
-| --------------------- | ------------------------------------------------------------- | ------------------------- |
-| Feature module folder | PascalCase                                                    | `Dashboard/`              |
-| Widget folder         | PascalCase                                                    | `Button/`                 |
-| Component entry file  | `index.tsx` or `ComponentName.tsx` following local pattern    | `Button.tsx`, `index.tsx` |
-| Hook                  | `use-name.ts` or existing local convention                    | `use-mobile.ts`           |
-| Type                  | `Name.type.ts`                                                | `MediaResponse.type.ts`   |
-| Constants             | `constants.ts`                                                | `utils/constants.ts`      |
-| Helpers               | `helpers.ts` or `functions.ts` following local folder pattern | `helpers/functions.ts`    |
+| Kind                    | Convention                                                    | Example                   |
+| ----------------------- | ------------------------------------------------------------- | ------------------------- |
+| Feature module folder   | PascalCase                                                    | `Dashboard/`              |
+| Widget folder           | PascalCase                                                    | `Button/`                 |
+| Component entry file    | `index.tsx` or `ComponentName.tsx` following local pattern    | `Button.tsx`, `index.tsx` |
+| Hook (standalone)       | `use-name.ts`                                                 | `use-mobile.ts`           |
+| Hook (domain queries)   | `use-<domain>-queries.ts`                                     | `use-media-queries.ts`    |
+| Hook (domain mutations) | `use-<domain>-mutations.ts`                                   | `use-media-mutations.ts`  |
+| Type                    | `Name.type.ts`                                                | `MediaResponse.type.ts`   |
+| Constants               | `constants.ts`                                                | `utils/constants.ts`      |
+| Helpers                 | `helpers.ts` or `functions.ts` following local folder pattern | `helpers/functions.ts`    |
 
 ## TypeScript Naming
 

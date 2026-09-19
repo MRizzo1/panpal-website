@@ -1,15 +1,12 @@
-import FetchOptions from '@/types/Fetch/FetchOptions.type'
-import FetchError from '../classes/FetchError'
-import FetchResponse from '@/types/Fetch/FetchResponse.type'
+import type FetchOptions from '@/types/Fetch/FetchOptions.type'
+import type FetchResponse from '@/types/Fetch/FetchResponse.type'
 
-/**
- * Convert params object to URLSearchParams with custom serializer support
- */
+import FetchError from '../classes/FetchError'
+
 function buildQueryString(
     params: Record<string, unknown>,
     paramsSerializer?: (params: Record<string, unknown>) => string
 ): string {
-    // Use custom serializer if provided
     if (paramsSerializer) {
         return paramsSerializer(params)
     }
@@ -19,10 +16,8 @@ function buildQueryString(
     Object.entries(params).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
             if (Array.isArray(value)) {
-                // Handle arrays - can be customized based on needs
                 value.forEach((item) => searchParams.append(key, String(item)))
             } else if (typeof value === 'object') {
-                // Handle nested objects by JSON stringifying them
                 searchParams.append(key, JSON.stringify(value))
             } else {
                 searchParams.append(key, String(value))
@@ -33,34 +28,26 @@ function buildQueryString(
     return searchParams.toString()
 }
 
-/**
- * Create a fetch request with timeout and abort support
- */
 async function fetchWithTimeout(
     url: string,
     options: RequestInit,
     timeout?: number,
     userSignal?: AbortSignal
 ): Promise<Response> {
-    // If no timeout and user provided signal, use it directly
     if (!timeout && userSignal) {
         return fetch(url, { ...options, signal: userSignal })
     }
 
-    // If no timeout and no user signal, use fetch directly
     if (!timeout && !userSignal) {
         return fetch(url, options)
     }
 
-    // Create a controller for timeout
     const timeoutController = new AbortController()
     const timeoutId = setTimeout(() => timeoutController.abort(), timeout)
 
-    // If user provided a signal, we need to combine both signals
     let combinedSignal = timeoutController.signal
 
     if (userSignal) {
-        // Create a combined abort controller that responds to both signals
         const combinedController = new AbortController()
 
         const abortHandler = () => {
@@ -68,7 +55,6 @@ async function fetchWithTimeout(
             clearTimeout(timeoutId)
         }
 
-        // Listen to both signals
         timeoutController.signal.addEventListener('abort', abortHandler)
         userSignal.addEventListener('abort', abortHandler)
 
@@ -88,9 +74,6 @@ async function fetchWithTimeout(
     }
 }
 
-/**
- * Main fetch function
- */
 async function fetchRequest<T>(
     url: string,
     options: FetchOptions = {}
@@ -106,7 +89,6 @@ async function fetchRequest<T>(
         ...fetchOptions
     } = options
 
-    // Build URL with query parameters
     let finalUrl = url
     if (params && Object.keys(params).length > 0) {
         const queryString = buildQueryString(params, paramsSerializer)
@@ -115,10 +97,8 @@ async function fetchRequest<T>(
         }
     }
 
-    // Set up headers
     const headers: Record<string, string> = {}
 
-    // Copy custom headers
     if (customHeaders) {
         if (customHeaders instanceof Headers) {
             customHeaders.forEach((value, key) => {
@@ -133,12 +113,10 @@ async function fetchRequest<T>(
         }
     }
 
-    // Only set Content-Type to application/json if body is not FormData
     if (!fetchOptions.body || !(fetchOptions.body instanceof FormData)) {
         headers['Content-Type'] = 'application/json'
     }
 
-    // Set up fetch options
     const requestOptions: RequestInit = {
         ...fetchOptions,
         headers,
@@ -153,7 +131,6 @@ async function fetchRequest<T>(
             userSignal
         )
 
-        // Handle non-2xx responses
         if (!response.ok) {
             const errorMessage = `HTTP ${response.status}: ${response.statusText}`
             let responseData = undefined
@@ -175,11 +152,9 @@ async function fetchRequest<T>(
             )
         }
 
-        // Parse response based on responseType
         let data: T
         const text = await response.clone().text()
 
-        // Handle 204 No Content responses
         if (response.status === 204 || !text || text.trim() === '') {
             data = null as unknown as T
         } else {
@@ -199,8 +174,7 @@ async function fetchRequest<T>(
                 case 'formdata':
                     data = (await response.formData()) as unknown as T
                     break
-                default:
-                    // Fallback to auto-detection for backward compatibility
+                default: {
                     const contentType = response.headers.get('content-type')
                     if (
                         contentType &&
@@ -211,6 +185,7 @@ async function fetchRequest<T>(
                         data = (await response.text()) as unknown as T
                     }
                     break
+                }
             }
         }
 
@@ -225,7 +200,6 @@ async function fetchRequest<T>(
             throw error
         }
 
-        // Handle network errors, timeouts, etc.
         throw new FetchError(
             error instanceof Error ? error.message : 'Network error',
             0,
@@ -234,9 +208,6 @@ async function fetchRequest<T>(
     }
 }
 
-/**
- * HTTP method helpers
- */
 export const httpClient = {
     get: <TResponse, TData>(
         url: string,
@@ -244,7 +215,6 @@ export const httpClient = {
         data?: TData
     ): Promise<FetchResponse<TResponse>> => {
         const requestOptions = { ...options, method: 'GET' as const }
-        // Don't add body to GET requests - use params instead
         if (data && !options.params) {
             requestOptions.params = data
         }
@@ -312,9 +282,6 @@ export const httpClient = {
     },
 }
 
-/**
- * Create an AbortController for simple cancellation
- */
 export function createAbortController(): AbortController {
     return new AbortController()
 }

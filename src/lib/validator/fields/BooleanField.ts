@@ -1,6 +1,6 @@
 import { boolean, ZodBoolean } from 'zod'
 
-import { Field } from './field'
+import { Field } from './Field'
 
 export class BooleanField extends Field<ZodBoolean> {
     constructor(fieldName: string) {

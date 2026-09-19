@@ -1,22 +1,17 @@
 'use client'
 
-import { useEffect } from 'react'
-import { useUser } from '@auth0/nextjs-auth0/client'
 import { useQueryClient } from '@tanstack/react-query'
+
+import { useAuthGuard } from '@/hooks/use-auth-guard'
+import { MEDIA_LIST_QUERY_KEY } from '@/hooks/queriesMutations/media/constants'
+
 import { MediaUploader, UploadList } from '../widgets'
-import { MEDIA_LIST_QUERY_KEY } from '@/hooks/queriesMutations/media/useListMedia'
 
 export function DashboardView() {
-    const { user: auth0User, isLoading: auth0Loading } = useUser()
+    const { user, isLoading } = useAuthGuard()
     const queryClient = useQueryClient()
 
-    useEffect(() => {
-        if (!auth0Loading && !auth0User) {
-            window.location.href = '/login'
-        }
-    }, [auth0Loading, auth0User])
-
-    if (auth0Loading) {
+    if (isLoading) {
         return (
             <div className="flex min-h-screen items-center justify-center">
                 <div className="animate-pulse text-lg">Loading...</div>
@@ -24,7 +19,7 @@ export function DashboardView() {
         )
     }
 
-    if (!auth0User) return null
+    if (!user) return null
 
     const handleUploadSuccess = () => {
         queryClient.invalidateQueries({ queryKey: MEDIA_LIST_QUERY_KEY })

@@ -1,8 +1,7 @@
-import { createBasicMutation } from '../common/useCommonMutation'
-import { mediaService } from '@/services/MediaService'
+import { createBasicMutation } from '../common/use-common-mutation'
+import { mediaService } from '@/lib/services/MediaService'
 import MediaResponse from '@/types/Media/MediaResponse.type'
-
-export const MEDIA_QUERY_KEY = ['media'] as const
+import { MEDIA_QUERY_KEY } from './constants'
 
 export const useUploadMedia = createBasicMutation<MediaResponse, File>(
     'uploadMedia',

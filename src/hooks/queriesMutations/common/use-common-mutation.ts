@@ -1,41 +1,32 @@
-import OptimisticUpdateContext from '@/types/QuerieMutations/OptimisticUpdateContext.type'
 import {
     useMutation,
     UseMutationOptions,
     useQueryClient,
 } from '@tanstack/react-query'
 
+import type OptimisticUpdateContext from '@/types/QueryMutations/OptimisticUpdateContext.type'
+
 export interface MutationConfig<TData, TVariables, TError = unknown> {
-    /** Unique identifier for logging and debugging */
     mutationKey: string
-    /** The mutation function that performs the API call */
     mutationFn: (variables: TVariables) => Promise<TData>
-    /** Query keys to invalidate on success */
     invalidateKeys?: (readonly unknown[])[]
-    /** English fallback for success message when translation key is missing */
     successMessage?: string
-    /** English fallback for error message when translation key is missing */
     errorMessage?: string
-    /** Enable optimistic updates */
     optimistic?: boolean
-    /** Custom optimistic update function */
     onOptimisticUpdate?: (
         variables: TVariables,
         queryClient: ReturnType<typeof useQueryClient>
     ) => void
-    /** Custom rollback function for optimistic updates */
     onOptimisticRollback?: (
         variables: TVariables,
         context: OptimisticUpdateContext<TData, TVariables, TError>,
         queryClient: ReturnType<typeof useQueryClient>
     ) => void
-    /** Additional success callback */
     onSuccessCallback?: (
         data: TData,
         variables: TVariables,
         queryClient: ReturnType<typeof useQueryClient>
     ) => void
-    /** Additional error callback */
     onErrorCallback?: (
         error: TError,
         variables: TVariables,
@@ -43,14 +34,6 @@ export interface MutationConfig<TData, TVariables, TError = unknown> {
     ) => void
 }
 
-/**
- * Factory function to create standardized mutation hooks with common patterns:
- * - Automatic success/error notifications
- * - Query invalidation
- * - Optimistic updates support
- * - Consistent logging
- * - i18n support
- */
 export function createMutationHook<TData, TVariables, TError = unknown>(
     config: MutationConfig<TData, TVariables, TError>
 ) {
@@ -75,10 +58,8 @@ export function createMutationHook<TData, TVariables, TError = unknown>(
         >({
             mutationFn: config.mutationFn,
 
-            // Optimistic update if enabled
             onMutate: config.optimistic
                 ? async (variables: TVariables) => {
-                      // Cancel outgoing refetches for affected queries
                       if (config.invalidateKeys) {
                           await Promise.all(
                               config.invalidateKeys.map((queryKey) =>
@@ -87,7 +68,6 @@ export function createMutationHook<TData, TVariables, TError = unknown>(
                           )
                       }
 
-                      // Snapshot previous data for rollback
                       const previousData = config.invalidateKeys
                           ? config.invalidateKeys.map((queryKey) => ({
                                 queryKey,
@@ -95,7 +75,6 @@ export function createMutationHook<TData, TVariables, TError = unknown>(
                             }))
                           : []
 
-                      // Apply custom optimistic update
                       if (config.onOptimisticUpdate) {
                           config.onOptimisticUpdate(variables, queryClient)
                       }
@@ -104,7 +83,6 @@ export function createMutationHook<TData, TVariables, TError = unknown>(
                   }
                 : undefined,
 
-            // Success handler
             onSuccess: (
                 data: TData,
                 variables: TVariables,
@@ -112,25 +90,21 @@ export function createMutationHook<TData, TVariables, TError = unknown>(
                     | OptimisticUpdateContext<TData, TVariables, TError>
                     | undefined
             ) => {
-                // Invalidate specified query keys
                 if (config.invalidateKeys) {
                     config.invalidateKeys.forEach((queryKey) => {
                         queryClient.invalidateQueries({ queryKey })
                     })
                 }
 
-                // Show success notification
                 if (config.successMessage) {
                     // TODO: Show success notification
                 }
 
-                // Custom success callback
                 if (config.onSuccessCallback) {
                     config.onSuccessCallback(data, variables, queryClient)
                 }
             },
 
-            // Error handler
             onError: (
                 error: TError,
                 variables: TVariables,
@@ -138,7 +112,6 @@ export function createMutationHook<TData, TVariables, TError = unknown>(
                     | OptimisticUpdateContext<TData, TVariables, TError>
                     | undefined
             ) => {
-                // Rollback optimistic updates
                 if (config.optimistic && context?.previousData) {
                     if (config.onOptimisticRollback) {
                         config.onOptimisticRollback(
@@ -147,7 +120,6 @@ export function createMutationHook<TData, TVariables, TError = unknown>(
                             queryClient
                         )
                     } else {
-                        // Default rollback: restore all previous data
                         context.previousData.forEach(({ data }) => {
                             data.forEach(([key, value]) => {
                                 queryClient.setQueryData(key, value)
@@ -156,18 +128,15 @@ export function createMutationHook<TData, TVariables, TError = unknown>(
                     }
                 }
 
-                // Show error notification
                 if (config.errorMessage) {
                     // TODO: Show error notification
                 }
 
-                // Custom error callback
                 if (config.onErrorCallback) {
                     config.onErrorCallback(error, variables, queryClient)
                 }
             },
 
-            // Always refetch after mutation
             onSettled: () => {
                 if (config.invalidateKeys) {
                     config.invalidateKeys.forEach((queryKey) => {
@@ -181,9 +150,6 @@ export function createMutationHook<TData, TVariables, TError = unknown>(
     }
 }
 
-/**
- * Simplified factory for basic CRUD mutations
- */
 export function createBasicMutation<TData, TVariables>(
     mutationKey: string,
     mutationFn: (variables: TVariables) => Promise<TData>,
@@ -200,9 +166,6 @@ export function createBasicMutation<TData, TVariables>(
     })
 }
 
-/**
- * Factory for mutations with optimistic updates
- */
 export function createOptimisticMutation<TData, TVariables>(
     mutationKey: string,
     mutationFn: (variables: TVariables) => Promise<TData>,

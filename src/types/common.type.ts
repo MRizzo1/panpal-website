@@ -1,1 +1,1 @@
-export type anyObj = Record<string, unknown>
+export type AnyObject = Record<string, unknown>

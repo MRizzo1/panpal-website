@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { mediaService } from '@/services/MediaService'
-import ListMediaParams from '@/types/Media/ListMediaParams.type'
 
-export const MEDIA_LIST_QUERY_KEY = ['media', 'list'] as const
+import { mediaService } from '@/lib/services/MediaService'
+
+import type ListMediaParams from '@/types/Media/ListMediaParams.type'
+
+import { MEDIA_LIST_QUERY_KEY } from './constants'
 
 export function useListMedia(params?: ListMediaParams) {
     return useQuery({

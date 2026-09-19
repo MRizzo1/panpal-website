@@ -1,4 +1,4 @@
-import { TextField } from './textfield'
+import { TextField } from './TextField'
 
 export class EmailField extends TextField {
     constructor(fieldName: string) {

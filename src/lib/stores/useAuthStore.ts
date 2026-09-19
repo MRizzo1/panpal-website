@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { authService } from '@/services/AuthService'
+import { authService } from '@/lib/services/AuthService'
 import AuthState from '@/types/Auth/AuthState.type'
 
 export const useAuthStore = create<AuthState>((set, get) => ({

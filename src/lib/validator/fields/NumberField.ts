@@ -1,6 +1,6 @@
 import { number, preprocess, ZodNumber } from 'zod'
 
-import { Field } from './field'
+import { Field } from './Field'
 
 export class NumericField extends Field<ZodNumber> {
     constructor(fieldName: string) {

@@ -1,6 +1,6 @@
-import { createBasicMutation } from '../common/useCommonMutation'
-import { mediaService } from '@/services/MediaService'
-import { MEDIA_QUERY_KEY } from './useUploadMedia'
+import { createBasicMutation } from '../common/use-common-mutation'
+import { mediaService } from '@/lib/services/MediaService'
+import { MEDIA_QUERY_KEY } from './constants'
 
 export const useDeleteMedia = createBasicMutation<void, string>(
     'deleteMedia',

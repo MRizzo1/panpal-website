@@ -1,7 +1,7 @@
 'use client'
 
 import { ChefHat, CookingPot, UtensilsCrossed } from 'lucide-react'
-import { useListMedia } from '@/hooks/queriesMutations/media/useListMedia'
+import { useListMedia } from '@/hooks/queriesMutations/media/use-list-media'
 import { MediaCard } from '../MediaCard'
 import { useMemo } from 'react'
 

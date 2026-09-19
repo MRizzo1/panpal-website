@@ -1,4 +1,6 @@
-import FetchError from '../httpClient/classes/FetchError'
+import FetchError from '@/lib/httpClient/classes/FetchError'
+
+export const stable = <T>(v: T) => JSON.parse(JSON.stringify(v ?? {}))
 
 export const retryFun = (count: number, error: unknown) => {
     const isFetchError = (error: unknown): error is FetchError<unknown> => {
@@ -11,10 +13,10 @@ export const retryFun = (count: number, error: unknown) => {
 
     const status = error.response?.status || error?.status
     if (status >= 400 && status < 500) {
-        return false // Don't retry 4xx errors
+        return false
     }
     if (status === 503) {
-        return false // Don't retry service unavailable
+        return false
     }
-    return count < 3 // Retry other errors up to 3 times
+    return count < 3
 }

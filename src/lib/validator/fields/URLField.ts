@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { TextField } from './textfield'
+import { TextField } from './TextField'
 
 export class URLField extends TextField {
     constructor(fieldName: string) {

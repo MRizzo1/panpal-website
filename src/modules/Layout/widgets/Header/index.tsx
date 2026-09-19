@@ -1,9 +1,12 @@
-import { useAuthStore } from '@/lib/stores/useAuthStore'
-import { authService } from '@/services/AuthService'
-import { Button } from '@/widgets/Button'
-import { useUser } from '@auth0/nextjs-auth0'
+'use client'
+
+import { useUser } from '@auth0/nextjs-auth0/client'
 import { useQuery } from '@tanstack/react-query'
 import { ChefHat, LogOut } from 'lucide-react'
+
+import { useAuthStore } from '@/lib/stores/useAuthStore'
+import { authService } from '@/lib/services/AuthService'
+import { Button } from '@/widgets/Button'
 
 export function Header() {
     const { user: auth0User } = useUser()

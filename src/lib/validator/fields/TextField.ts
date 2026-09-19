@@ -1,6 +1,6 @@
 import { preprocess, string, z, ZodString } from 'zod'
 
-import { Field } from './field'
+import { Field } from './Field'
 
 export class TextField extends Field<ZodString> {
     constructor(fieldName: string) {

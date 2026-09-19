@@ -1,11 +1,20 @@
 'use client'
 
-import { useEffect } from 'react'
-import { useUser } from '@auth0/nextjs-auth0/client'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { useGetMedia } from '@/hooks/queriesMutations/media/useGetMedia'
-import { useReanalyzeMedia } from '@/hooks/queriesMutations/media/useReanalyzeMedia'
-import { useDeleteMedia } from '@/hooks/queriesMutations/media/useDeleteMedia'
+import {
+    Loader2,
+    RefreshCw,
+    Trash2,
+    AlertTriangle,
+    ArrowLeft,
+    Leaf,
+} from 'lucide-react'
+
+import { useAuthGuard } from '@/hooks/use-auth-guard'
+import { useGetMedia } from '@/hooks/queriesMutations/media/use-get-media'
+import { useReanalyzeMedia } from '@/hooks/queriesMutations/media/use-reanalyze-media'
+import { useDeleteMedia } from '@/hooks/queriesMutations/media/use-delete-media'
 import { Button } from '@/widgets/Button'
 import {
     Card,
@@ -14,19 +23,8 @@ import {
     CardHeader,
     CardTitle,
 } from '@/widgets/Card'
-import {
-    Loader2,
-    RefreshCw,
-    Trash2,
-    AlertTriangle,
-    Star,
-    Clock,
-    CheckCircle,
-    XCircle,
-    ArrowLeft,
-    Leaf,
-} from 'lucide-react'
-import Image from 'next/image'
+import { ScoreDisplay } from '@/widgets/ScoreDisplay'
+import { StatusBadge } from '@/widgets/StatusBadge'
 
 interface AnalysisDetailViewProps {
     id: string
@@ -34,18 +32,12 @@ interface AnalysisDetailViewProps {
 
 export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
     const router = useRouter()
-    const { user: auth0User, isLoading: auth0Loading } = useUser()
+    const { user, isLoading: authLoading } = useAuthGuard()
     const { data: media, isLoading: mediaLoading } = useGetMedia({ id })
     const reanalyzeMutation = useReanalyzeMedia()
     const deleteMutation = useDeleteMedia()
 
-    useEffect(() => {
-        if (!auth0Loading && !auth0User) {
-            window.location.href = '/login'
-        }
-    }, [auth0Loading, auth0User])
-
-    if (auth0Loading || mediaLoading) {
+    if (authLoading || mediaLoading) {
         return (
             <div className="flex min-h-screen items-center justify-center">
                 <div className="animate-pulse text-lg">Loading...</div>
@@ -53,7 +45,7 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
         )
     }
 
-    if (!auth0User) return null
+    if (!user) return null
 
     if (!media) {
         return (
@@ -80,55 +72,6 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                 onSuccess: () => router.push('/gallery'),
             })
         }
-    }
-
-    const renderStatusBadge = () => {
-        const baseChip =
-            'border-foreground inline-flex items-center gap-1 rounded-full border-2 px-3 py-1.5 text-sm font-semibold'
-        switch (media.status) {
-            case 'PENDING':
-                return (
-                    <span
-                        className={`${baseChip} bg-primary/20 text-foreground`}
-                    >
-                        <Clock className="h-4 w-4 animate-pulse" />
-                        Analyzing...
-                    </span>
-                )
-            case 'COMPLETED':
-                return (
-                    <span
-                        className={`${baseChip} animate-pop-in bg-green-100 text-green-800`}
-                    >
-                        <CheckCircle className="h-4 w-4" />
-                        Complete
-                    </span>
-                )
-            case 'FAILED':
-                return (
-                    <span
-                        className={`${baseChip} bg-destructive/20 text-destructive`}
-                    >
-                        <XCircle className="h-4 w-4" />
-                        Failed
-                    </span>
-                )
-        }
-    }
-
-    const renderStars = (score: number) => {
-        const stars = Array.from({ length: 5 }, (_, i) => i < score)
-        return (
-            <div className="flex items-center gap-1">
-                {stars.map((filled, i) => (
-                    <Star
-                        key={i}
-                        className={`h-6 w-6 ${filled ? 'fill-primary text-primary' : 'text-muted-foreground/30'}`}
-                    />
-                ))}
-                <span className="ml-2 text-lg font-semibold">{score}/5</span>
-            </div>
-        )
     }
 
     return (
@@ -189,7 +132,7 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                                         })}
                                     </CardDescription>
                                 </div>
-                                {renderStatusBadge()}
+                                <StatusBadge status={media.status} size="md" />
                             </div>
                         </CardHeader>
                         <CardContent className="space-y-4">
@@ -200,7 +143,10 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                                             <h3 className="text-foreground mb-2 text-sm font-semibold">
                                                 Score
                                             </h3>
-                                            {renderStars(media.score)}
+                                            <ScoreDisplay
+                                                score={media.score}
+                                                size="md"
+                                            />
                                         </div>
                                     )}
                                     {media.advice && (

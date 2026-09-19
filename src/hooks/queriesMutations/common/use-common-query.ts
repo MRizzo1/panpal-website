@@ -1,19 +1,13 @@
 import React from 'react'
-import { retryFun, stable } from '@/lib/commonFunctions'
 import { useQuery, UseQueryOptions } from '@tanstack/react-query'
-import { anyObj } from '@/types/common.type'
 
-/**
- * Fully flexible hook factory.
- * - You pass any params object (or undefined) and a queryFn that calls your service
- *   with its natural signature.
- * - Key is stable(params) by default, or stable(keySelector(params)) if provided.
- * - Use keySelector to specify which params should trigger re-fetches.
- *   Params not in the key will still be passed to queryFn but won't cause re-fetches.
- */
+import type { AnyObject } from '@/types/common.type'
+
+import { retryFun, stable } from './query-helpers'
+
 export function createQueryHook<
     TData,
-    TParams extends anyObj | undefined = undefined,
+    TParams extends AnyObject | undefined = undefined,
 >(
     keyPrefix: string,
     queryFn: (params: TParams) => Promise<TData>,
@@ -22,7 +16,12 @@ export function createQueryHook<
     return function useQueryGeneric(
         params: TParams,
         options?: Omit<
-            UseQueryOptions<TData, unknown, TData, readonly [string, anyObj]>,
+            UseQueryOptions<
+                TData,
+                unknown,
+                TData,
+                readonly [string, AnyObject]
+            >,
             'queryKey' | 'queryFn'
         >
     ) {

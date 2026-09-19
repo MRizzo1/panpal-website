@@ -1,5 +1,11 @@
 'use client'
 
+import Image from 'next/image'
+import { Loader2, RefreshCw, Trash2, AlertTriangle } from 'lucide-react'
+
+import { useReanalyzeMedia } from '@/hooks/queriesMutations/media/use-reanalyze-media'
+import { useDeleteMedia } from '@/hooks/queriesMutations/media/use-delete-media'
+import { Button } from '@/widgets/Button'
 import {
     Card,
     CardContent,
@@ -7,72 +13,14 @@ import {
     CardHeader,
     CardTitle,
 } from '@/widgets/Card'
-import { Button } from '@/widgets/Button'
-import {
-    Loader2,
-    RefreshCw,
-    Trash2,
-    AlertTriangle,
-    Star,
-    Clock,
-    CheckCircle,
-    XCircle,
-} from 'lucide-react'
-import MediaResponse from '@/types/Media/MediaResponse.type'
-import { useReanalyzeMedia } from '@/hooks/queriesMutations/media/useReanalyzeMedia'
-import { useDeleteMedia } from '@/hooks/queriesMutations/media/useDeleteMedia'
-import Image from 'next/image'
+import { ScoreDisplay } from '@/widgets/ScoreDisplay'
+import { StatusBadge } from '@/widgets/StatusBadge'
+
+import type MediaResponse from '@/types/Media/MediaResponse.type'
 
 interface MediaCardProps {
     media: MediaResponse
     onDeleteSuccess?: (id: string) => void
-}
-
-function StatusBadge({ status }: { status: MediaResponse['status'] }) {
-    const baseChip =
-        'border-foreground inline-flex items-center gap-1 rounded-full border-2 px-2 py-1 text-xs font-semibold'
-    switch (status) {
-        case 'PENDING':
-            return (
-                <span className={`${baseChip} bg-primary/20 text-foreground`}>
-                    <Clock className="h-3 w-3 animate-pulse" />
-                    Analyzing...
-                </span>
-            )
-        case 'COMPLETED':
-            return (
-                <span
-                    className={`${baseChip} animate-pop-in bg-green-100 text-green-800`}
-                >
-                    <CheckCircle className="h-3 w-3" />
-                    Complete
-                </span>
-            )
-        case 'FAILED':
-            return (
-                <span
-                    className={`${baseChip} bg-destructive/20 text-destructive`}
-                >
-                    <XCircle className="h-3 w-3" />
-                    Failed
-                </span>
-            )
-    }
-}
-
-function ScoreDisplay({ score }: { score: number }) {
-    const stars = Array.from({ length: 5 }, (_, i) => i < score)
-    return (
-        <div className="flex items-center gap-0.5">
-            {stars.map((filled, i) => (
-                <Star
-                    key={i}
-                    className={`h-4 w-4 ${filled ? 'fill-primary text-primary' : 'text-muted-foreground/30'}`}
-                />
-            ))}
-            <span className="ml-1 text-sm font-medium">{score}/5</span>
-        </div>
-    )
 }
 
 export function MediaCard({ media, onDeleteSuccess }: MediaCardProps) {

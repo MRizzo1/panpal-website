@@ -6,30 +6,62 @@ This folder contains Claude-specific virtual-team support for PanPal.
 
 - `agents/`: personas and responsibilities.
 - `commands/`: manual command-style workflows.
-- `skills/`: reusable procedures.
+- `skills/`: reusable procedures and references.
 
 Use plain filenames and command names in this project; avoid legacy command prefixes.
 
-## Standards Skills
+## Agents
 
-Load these skills when relevant:
+| Agent                | Purpose                                                       |
+| -------------------- | ------------------------------------------------------------- |
+| `software-architect` | Architecture, contracts, tradeoffs, and TBD decision gates.   |
+| `pattern-finder`     | Find existing code patterns before implementing new work.     |
+| `codebase-analyzer`  | Trace behavior, data flow, and bug causes across the app.     |
+| `security-reviewer`  | Review auth, uploads, API, user data, secrets, and AI safety. |
+| `qa-engineer`        | Derive QA scenarios, edge cases, and regression risks.        |
 
-- `skills/code-style/SKILL.md`
-- `skills/naming-conventions/SKILL.md`
-- `skills/project-structure/SKILL.md`
-- `skills/component-patterns/SKILL.md`
-- `skills/component-library/SKILL.md`
-- `skills/state-and-services/SKILL.md`
-- `skills/review-checklist/SKILL.md`
-- `skills/styling-tailwind/SKILL.md`
+## Commands
 
-## Default Flow
+| Command      | Purpose                                                    |
+| ------------ | ---------------------------------------------------------- |
+| `/plan`      | Plan work. Tiered: `--quick` / standard / `--deep`.        |
+| `/implement` | Execute a plan phase by phase (writes code).               |
+| `/review`    | Multi-angle code review. Must fix / Should fix / Nit.      |
+| `/debug`     | Investigate a bug: reproduce, trace, root cause, document. |
+| `/commit`    | Clean atomic git commits following conventions.            |
+| `/pr`        | Create PR with verification + `--create` flag.             |
+| `/qa`        | Test scenarios and edge cases.                             |
+| `/research`  | Investigate a question before committing to direction.     |
+| `/status`    | Project briefing.                                          |
+| `/hotfix`    | Emergency fix from main.                                   |
 
-Use the flow skill for meaningful product or code changes:
+## Skills
 
-```text
-spec -> contracts/shape -> plan -> implement -> review -> validate
-```
+### Project Awareness
+
+| Skill             | When to Load                            |
+| ----------------- | --------------------------------------- |
+| `panpal-frontend` | Session start — maps context to skills. |
+
+### Standards Skills
+
+| Skill                | When to Load                     |
+| -------------------- | -------------------------------- |
+| `code-style`         | Any code change (always active). |
+| `naming-conventions` | New files, variables, functions. |
+| `project-structure`  | New files or directories.        |
+| `component-patterns` | UI component work.               |
+| `component-library`  | Using or creating widgets.       |
+| `state-and-services` | State management, API calls.     |
+| `styling-tailwind`   | CSS/styling changes.             |
+| `review-checklist`   | Code review.                     |
+
+### Workflow Skills
+
+| Skill             | When to Load                               |
+| ----------------- | ------------------------------------------ |
+| `git-practices`   | Branches, commits, PRs.                    |
+| `test-automation` | Testing standards (no tests unless asked). |
 
 ## Record IDs
 
@@ -39,4 +71,4 @@ Bug and implementation records use:
 TYPE-###-YYYYMMDD-HHMM-developer
 ```
 
-Use `BUG` for bug records and `IMP` for implementation records. Numeric IDs are scoped by type.
+Use `BUG` for bug records and `IMP` for implementation records.

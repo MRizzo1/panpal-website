@@ -1,110 +1,159 @@
-# Codex Project Instructions
+# PanPal Agentic Workflow
 
-This repository is PanPal, an AI-powered cooking helper. Treat the product as a practical kitchen assistant: it should help users upload or review food-related media, understand ingredients, and move toward useful cooking decisions with clear, trustworthy UI.
+This repository uses a structured agentic workflow. Read `stack.md` for product context.
 
-This setup is inspired by the `ovargas/virtual-team` project: keep project context explicit, use role-based agent guidance, and move work through deliberate gates from idea to implementation to review.
+This file is the **canonical source of truth** for the workflow. Claude loads it via `CLAUDE.md` (`@AGENTS.md`). Detailed specs live in `.claude/` (commands, agents, skills) — this file is the index and the rules.
 
-## Source Of Truth
+## Session Context
+
+Determine your context on every session start:
+
+1. **Read `stack.md` when the task needs it** — product identity, tech stack, conventions, and TBD items. Load it for product/architecture work (`/plan`, `/research`, anything the architect gate touches). A quick `/commit`, `/status`, or `/review` does not need full product context.
+2. **Check git state** — current branch, uncommitted work, recent commits. If work is in progress, resume it.
+
+## Pipeline
+
+Work flows through a tiered pipeline. Match process weight to task size.
+
+### Tiers
+
+| Tier         | When                                              | Flow                                                          |
+| ------------ | ------------------------------------------------- | ------------------------------------------------------------- |
+| **Quick**    | Bug fixes, small changes, < 3 files               | conversation → `/commit` → `/pr`                              |
+| **Standard** | Features touching 3+ files, new routes/components | `/plan` → `/implement` → `/commit` → `/review` → `/pr`        |
+| **Deep**     | Multi-service, architecture changes, unknowns     | `/plan --deep` → `/implement` → `/commit` → `/review` → `/pr` |
+
+**Default for solo work: standard.** Use quick when the diff fits in one sentence. Use deep when architecture decisions are involved.
+
+### Special Pipelines
+
+**Hotfix** (emergency production fixes):
+
+```
+/hotfix → [fix] → /commit → /pr
+```
+
+**Investigation:**
+
+```
+/debug → [fix if asked] → /commit → /review → /pr
+```
+
+## Source of Truth
 
 Read these files before meaningful changes:
 
 - [stack.md](stack.md) — product, stack, conventions, and unresolved decisions.
-- [.agents/rules/codex.md](.agents/rules/codex.md) — Codex working rules for this project.
-- [.agents/README.md](.agents/README.md) — Codex support notes.
+- [.claude/skills/panpal-frontend/SKILL.md](.claude/skills/panpal-frontend/SKILL.md) — project awareness and skill index.
+- [.claude/skills/code-style/SKILL.md](.claude/skills/code-style/SKILL.md) — code conventions.
+- [.claude/skills/review-checklist/SKILL.md](.claude/skills/review-checklist/SKILL.md) — review standards.
 
 ## Local Structure
 
 ```text
-.agents/         — Codex support notes and rules.
-.agents/rules/   — Codex rules for this repository.
-docs/features/   — Feature specs and acceptance criteria.
-docs/plans/      — Implementation plans.
-docs/decisions/  — Architecture/product decision records.
-docs/knowledge/  — Reusable lessons, patterns, and known issues.
+CLAUDE.md               — Claude entrypoint (imports @AGENTS.md).
+AGENTS.md               — Canonical workflow rules (this file).
+stack.md                — Product, stack, conventions, TBD decisions.
+.claude/                — Claude virtual-team files.
+  agents/               — Personas and responsibilities.
+  commands/             — Manual command-style workflows.
+  skills/               — Reusable procedures and references.
+docs/plans/             — Implementation plans.
+docs/decisions/         — Architecture/product decision records.
+docs/knowledge/         — Reusable lessons, patterns, and known issues.
+docs/research/          — Investigation findings.
 ```
 
-## Roles
+## Agents
 
-Roles are personas and responsibilities inside the virtual team. They are not skills, commands, or executable tools. Use them as thinking modes when the task needs that perspective.
+Specialized agents live in `.claude/agents/`. They analyze and recommend — they don't make final decisions.
 
-### Product Owner
+- **Software Architect** — architecture, contracts, tradeoffs, and TBD decision gates.
+- **Pattern Finder** — find existing code patterns before new work.
+- **Codebase Analyzer** — trace behavior, data flow, and bug causes.
+- **Security Reviewer** — auth, uploads, API, user data, secrets, and AI safety.
+- **QA Engineer** — QA scenarios, edge cases, and regression risks.
 
-Use when evaluating feature ideas, MVP scope, user value, or whether a cooking-helper feature is worth building.
+### The Architect as Gatekeeper
 
-Responsibilities:
+The `software-architect` agent runs a **dependency check** before any standard/deep plan is written. It reads `stack.md`, identifies TBD items, and cross-references them against the work's requirements. If the work needs something that hasn't been decided, it **halts** the planning process.
 
-- Identify the target user and concrete kitchen/cooking problem.
-- Define MVP scope, non-goals, and success signals.
-- Check whether AI output is framed as assistive rather than authoritative.
-- Call out uncertainty around food safety, allergy, nutrition, and medical-adjacent claims.
-- Push back on features that do not improve food, ingredient, cooking, upload, analysis, or gallery workflows.
+## Commands
 
-### Tech Lead
+Every command is specified in its own file under `.claude/commands/`. That directory is the canonical catalog.
 
-Use when coordinating implementation steps, enforcing repo conventions, or deciding how to split work.
+| Command      | Purpose                                                       |
+| ------------ | ------------------------------------------------------------- |
+| `/plan`      | Plan work. Tiered: `--quick` / standard / `--deep`.           |
+| `/implement` | Execute a plan phase by phase.                                |
+| `/review`    | Multi-angle code review. Must fix / Should fix / Nit.         |
+| `/debug`     | Investigate a bug: reproduce → trace → root cause → document. |
+| `/commit`    | Clean atomic git commits following conventions.               |
+| `/pr`        | Create PR with verification + `--create` flag.                |
+| `/qa`        | Test scenarios and edge cases.                                |
+| `/research`  | Investigate a question before committing to a direction.      |
+| `/status`    | Project briefing.                                             |
+| `/hotfix`    | Emergency fix from main.                                      |
 
-Responsibilities:
+## Skills
 
-- Break work into focused implementation steps.
-- Enforce `src/app`, `src/modules`, `src/widgets`, `src/lib`, and `src/types` boundaries.
-- Identify risks, dependencies, and unresolved decisions.
-- Decide when a specialist perspective is needed.
-- Keep changes narrow and aligned with existing patterns.
+**Canonical skills live in `.claude/skills/`.** Skills are domain-specific standards, loaded before writing or reviewing code. Each skill self-describes when it applies; load only when the work touches its domain.
 
-### Software Architect
+The `panpal-frontend` skill is the project awareness index — it maps context to skills. Load it at session start for implementation, review, or planning work.
 
-Use when making architecture decisions, reviewing tradeoffs, defining API boundaries, or deciding whether a stack decision is required.
+### Skill Loading Rules
 
-Responsibilities:
+| Domain            | Skills to Load                                                |
+| ----------------- | ------------------------------------------------------------- |
+| Any code change   | `code-style`, `naming-conventions`, `project-structure`       |
+| UI/component work | `component-patterns`, `component-library`, `styling-tailwind` |
+| State/API work    | `state-and-services`                                          |
+| Code review       | `review-checklist`                                            |
+| Git operations    | `git-practices`                                               |
+| Testing           | `test-automation`                                             |
 
-- Read `stack.md` before recommending architecture.
-- Halt broad infrastructure work when a required TBD decision is unresolved.
-- Define data flow, contracts, component/module ownership, and dependency direction.
-- Prefer existing project patterns before introducing new abstractions.
-- Capture non-obvious decisions in `docs/decisions/`.
+### Skill Session Rule
 
-### Pattern Finder
+A skill loaded by one command remains in-context for every subsequent command in the same session. Do not re-read a skill file just because a later command lists it as a dependency.
 
-Use before adding new routes, modules, widgets, types, or shared helpers.
+## Record IDs
 
-Responsibilities:
-
-- Find the closest existing implementation in this codebase.
-- Prefer current local conventions over generic framework examples.
-- Identify all files involved in the pattern, not just the most obvious file.
-- Explain what should be adapted for the new work.
-- Avoid refactoring during pattern discovery.
-
-### Security Reviewer
-
-Use when touching auth, uploads, API routes, media, AI analysis, user data, secrets, or environment variables.
-
-Responsibilities:
-
-- Check authenticated access and user ownership assumptions.
-- Review upload validation, size/type limits, and unsafe file handling.
-- Look for sensitive data exposure in API responses and errors.
-- Verify secrets are not committed or exposed client-side.
-- Flag AI claims that overstate certainty around food safety, allergy, nutrition, or medical topics.
-
-### Codebase Analyzer
-
-Use when tracing behavior, debugging, or understanding data flow across the app.
-
-Responsibilities:
-
-- Start from the route, component, or user-visible behavior.
-- Trace imports, state owners, API boundaries, and shared helpers.
-- Separate observed behavior from inference.
-- Identify likely root cause and affected files.
-- Recommend focused verification steps.
-
-## Working Pipeline
-
-For non-trivial work, prefer this sequence:
+Bug and implementation records must use this ID format:
 
 ```text
-spec -> contracts/shape -> plan -> implement -> review -> validate
+TYPE-###-YYYYMMDD-HHMM-developer
 ```
 
-Keep each stage lightweight when the change is small, but do not skip the intent: clarify requirements, identify affected contracts, plan around existing patterns, implement narrowly, review the diff, and verify against the original request.
+Rules:
+
+- `TYPE` is `BUG` or `IMP`.
+- `###` is the next ascending numeric ID for that type.
+- `YYYYMMDD-HHMM` is local creation time.
+- `developer` is normalized from `git user.name`.
+- Example: `BUG-001-20260508-1430-mariangela`.
+
+## Behavioral Expectations
+
+1. **Match process to task size.** Default to standard tier. Quick for trivial changes. Deep for architecture-level work. Don't force a full pipeline on a one-liner.
+
+2. **YAGNI is not optional.** Challenge every "what if." Three lines of duplicated code beats a premature abstraction. Hard-code reasonable defaults instead of adding configuration.
+
+3. **The plan is the source of truth.** During `/implement`, follow the plan exactly. Don't add features beyond what's specified.
+
+4. **Verify at every boundary.** Run verification at each phase end. Build, lint, type-check — whatever the project supports.
+
+5. **TBD items are the architect's trigger.** Unresolved `stack.md` items halt planning (standard/deep tiers). Don't plan around unresolved architecture.
+
+6. **The user decides.** Agents recommend, the user chooses. Present options and tradeoffs, don't make unilateral decisions.
+
+7. **One question at a time.** Ask the single most important question, get an answer, then proceed or ask the next.
+
+8. **Skills before code.** Load the relevant domain skill before writing code. Conventions are not optional.
+
+9. **Commit messages follow conventions.** Use the format defined in `git-practices` skill.
+
+10. **Never commit secrets.** Scan for API keys, tokens, credentials before every commit.
+
+11. **Surgical, not sweeping.** Fix what's asked. Don't refactor surroundings or add abstractions unless that's the task.
+
+12. **Document decisions, not discussions.** Decision records capture what was decided and why — not the deliberation process.

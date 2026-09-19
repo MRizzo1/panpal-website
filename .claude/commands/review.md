@@ -1,22 +1,91 @@
 ---
 name: review
-description: Review a PanPal diff or proposed change.
+description: Review a PanPal diff against conventions, correctness, and the common-issues checklist.
 ---
 
-# Review Command
+# Review
 
-Use this command-style workflow to review a diff or proposed change.
+Review code for PanPal. Check correctness, security, consistency with project conventions, and common issues. **Report only — do NOT auto-fix.**
 
-## Procedure
+## Invocation
 
-1. Review behavior against the original request or feature spec.
-2. Load relevant skills:
-    - Always: `.claude/skills/code-style/SKILL.md`, `.claude/skills/review-checklist/SKILL.md`.
-    - New files: `.claude/skills/project-structure/SKILL.md`, `.claude/skills/naming-conventions/SKILL.md`.
-    - UI changes: `.claude/skills/component-patterns/SKILL.md`, `.claude/skills/component-library/SKILL.md`, `.claude/skills/styling-tailwind/SKILL.md`.
-    - State/API changes: `.claude/skills/state-and-services/SKILL.md`.
-3. Check repo conventions and existing patterns.
-4. Check auth, upload, API, media, AI safety, and user-data risks when relevant.
-5. Look for missing loading, empty, error, retry, and mobile states for UI work.
-6. Lead with findings ordered by severity and include file references.
-7. Note verification gaps separately from confirmed issues.
+- `/review` — review all staged and unstaged local changes.
+- `/review --staged` — review only staged changes.
+- `/review --branch` — review diff against `main` (default base branch).
+- `/review --branch=<name>` — review diff against a specific base branch.
+- `/review path/to/file.ext` — review a specific file.
+
+## Process
+
+### Step 1: Gather Changes
+
+Run the appropriate git command based on invocation. Read all changed files fully — not just diff hunks.
+
+### Step 2: Load Project Skills
+
+Read relevant `.claude/skills/` files:
+
+- Always: `code-style`, `review-checklist`.
+- If `.tsx` files changed: `component-patterns`, `component-library`.
+- If styling changed: `styling-tailwind`.
+- If store/service files changed: `state-and-services`.
+- If new files created: `project-structure`, `naming-conventions`.
+
+For branch diffs, focus on lines actually changed — do not flag pre-existing issues outside the diff.
+
+### Step 3: Review Against Checklist
+
+For each changed file, run the full checklist from `review-checklist/SKILL.md`.
+
+### Step 4: Check Common Issues
+
+- **Unused imports** or dead variables left behind.
+- **`console.log`** statements not cleaned up.
+- **Hardcoded values** that should be constants or env vars.
+- **Missing error boundaries** or error states on async UI.
+- **Missing loading states** — components that fetch but show nothing while loading.
+- **Raw HTML elements** — `<button>`, `<input>` instead of Radix primitives.
+- **New React Context** instead of Zustand slice.
+- **`any` types** — no `any`, no `unknown` double-casts.
+- **Missing Zod validation** at API route boundaries.
+- **Auth assumptions** — user ownership not checked, Auth0 session handling wrong.
+- **Upload validation** — missing size/type checks on file uploads.
+- **AI output framing** — presented as authoritative instead of assistive. Food safety caveats missing.
+- **Inline styles** — should use Tailwind utilities.
+- **Missing mobile responsiveness** — fixed widths, no responsive breakpoints.
+- **Orphaned code** — removed feature's types, constants, or helpers left behind.
+- **Missing key prop** on mapped JSX elements.
+- **Unhandled promise rejections** in async handlers.
+
+### Step 5: Present Findings
+
+```
+## Review Summary
+
+**Source:** [local changes | staged | branch diff vs <base>]
+**Files reviewed:** [count]
+**Verdict:** [LGTM | Changes Requested | Blocking Issues]
+
+### Issues
+
+**Must fix:**
+- `file:line` — [Issue]. Convention: [which skill/rule it violates].
+
+**Should fix:**
+- `file:line` — [Issue].
+
+**Nit:**
+- `file:line` — [Suggestion].
+
+### What looks good
+- [Positive observations — reinforce good patterns]
+```
+
+## Guidelines
+
+1. **Severity order** — blockers first.
+2. **File references** — `src/modules/upload/UploadForm.tsx:42`.
+3. **Reference the convention** for every issue.
+4. **Focus on the diff** — do not flag pre-existing issues in untouched code.
+5. **Report only** — do NOT auto-fix.
+6. **Note what's good** — reinforce patterns worth repeating.

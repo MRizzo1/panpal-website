@@ -5,20 +5,20 @@ interface ScoreDisplayProps {
     size?: 'sm' | 'md'
 }
 
-const sizeStyles = {
-    sm: {
-        container: 'gap-0.5',
-        icon: 'h-4 w-4',
-        label: 'ml-1 text-sm',
-    },
-    md: {
-        container: 'gap-1',
-        icon: 'h-6 w-6',
-        label: 'ml-2 text-lg',
-    },
-}
-
 export function ScoreDisplay({ score, size = 'sm' }: ScoreDisplayProps) {
+    const sizeStyles = {
+        sm: {
+            container: 'gap-0.5',
+            icon: 'h-4 w-4',
+            label: 'ml-1 text-sm',
+        },
+        md: {
+            container: 'gap-1',
+            icon: 'h-6 w-6',
+            label: 'ml-2 text-lg',
+        },
+    }
+
     const s = sizeStyles[size]
     const stars = Array.from({ length: 5 }, (_, i) => i < score)
 

@@ -9,11 +9,16 @@ loaded_when: Writing or modifying React components, modules, views, or data fetc
 
 ## Component Shape
 
-- Prefer small focused components with one responsibility.
+- One component per file. A view file renders layout and composition — child widgets live in their own files.
 - Keep prop interfaces close to the component unless shared.
-- Extract repeated UI into `src/widgets` only when it is truly reusable.
-- Extract feature-only UI inside the relevant module.
+- Extract repeated UI into `src/widgets` when 2+ modules use it (StatusBadge, ScoreDisplay).
+- Extract feature-only UI into `src/modules/<Module>/widgets/<WidgetName>/index.tsx` (GalleryCard, MediaCard).
 - Keep server components as server components unless hooks, browser APIs, or event handlers require `"use client"`.
+
+## Shared Hooks
+
+- Extract duplicated patterns (auth guard, scroll lock, debounce) into `src/hooks/use-<name>.ts`.
+- Example: `useAuthGuard` replaces duplicated `useUser` → redirect → loading → null across views.
 
 ## Data Fetching
 

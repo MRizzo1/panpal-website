@@ -15,7 +15,7 @@ Bring existing frontend code into alignment with project conventions defined in 
 ### Critical (functional bugs)
 
 1. **Header missing `'use client'` and wrong Auth0 import** — `src/modules/Layout/widgets/Header/index.tsx` imports `useUser` from `@auth0/nextjs-auth0` (server SDK) instead of `@auth0/nextjs-auth0/client`. Uses hooks without `'use client'` directive.
-2. **Missing `middleware.ts`** — `src/proxy.ts` exports an Auth0 middleware function but Next.js expects `src/middleware.ts`. Auth middleware likely not running.
+2. ~~**Missing `middleware.ts`**~~ — `src/proxy.ts` is the correct Auth0 middleware pattern for this project. Not a bug.
 
 ### Structural (convention violations)
 
@@ -64,7 +64,7 @@ Bring existing frontend code into alignment with project conventions defined in 
 **Files:**
 
 - `src/modules/Layout/widgets/Header/index.tsx` — modify — add `'use client'`, fix import to `@auth0/nextjs-auth0/client`
-- `src/proxy.ts` → `src/middleware.ts` — rename — Next.js middleware must be at `src/middleware.ts` with `export { proxy as middleware }`
+- `src/proxy.ts` — kept as-is, this is the correct Auth0 middleware pattern
 
 **Verification:**
 
@@ -192,5 +192,5 @@ Bring existing frontend code into alignment with project conventions defined in 
 ## Risks
 
 - **Renaming hook files** — many import paths change. One missed update breaks build. Mitigated by `npm run build` after each rename batch.
-- **Middleware rename** — if `proxy.ts` was intentionally not `middleware.ts`, renaming could change app behavior. Verify Auth0 middleware activates correctly.
+- **`proxy.ts`** — confirmed as correct Auth0 middleware pattern. No rename needed.
 - **StatusBadge extraction** — visual variants differ slightly between MediaCard (small) and AnalysisDetailView (larger). Widget needs size prop or variants.

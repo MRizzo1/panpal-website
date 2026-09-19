@@ -30,14 +30,18 @@ Source of truth: `stack.md` for product and stack decisions. If a convention her
 
 ```
 src/app/          — pages, layouts, API routes (Next.js App Router)
-src/modules/      — feature-level views (Dashboard, Gallery, AnalysisDetail, Auth, Layout)
-src/widgets/      — reusable UI components (Button, Card, Input, etc.)
-src/components/   — app-level components (ProtectedRoute)
-src/hooks/        — custom hooks + queriesMutations/
-src/services/     — API service layer
-src/lib/          — shared clients, stores, helpers (auth0, httpClient, stores, validator)
-src/types/        — shared TypeScript types (Auth, Fetch, Layout, Media)
+src/modules/      — feature-level modules
+  <Module>/
+    views/        — page-level components
+    widgets/      — module-specific widgets (e.g. GalleryCard, MediaCard)
+    utils/        — module-specific helpers, constants, schemas
+src/widgets/      — shared UI components (Button, Card, StatusBadge, ScoreDisplay, etc.)
+src/components/   — app-level wrappers (Providers)
+src/hooks/        — shared hooks (use-auth-guard, use-mobile) + queriesMutations/
+src/lib/          — shared clients, stores, helpers, services (auth0, httpClient, stores, services, validator)
+src/types/        — shared TypeScript types (Auth, Fetch, Layout, Media, QueryMutations)
 src/styles/       — global styles
+src/proxy.ts      — Auth0 middleware entry point
 ```
 
 ## Context-to-Skill Mapping

@@ -71,7 +71,7 @@ Project guidance lives outside `src`:
 - Preserve existing user changes. Do not revert unrelated edits.
 - Prefer small, focused changes over broad refactors.
 - Keep TypeScript strict and explicit at API boundaries.
-- Reuse existing `httpClient`, query/mutation helpers, Auth0 utilities, and shared types when they fit.
+- Use `src/lib/httpClient` for all outbound HTTP in routes, services, hooks, and components. Do not call `fetch(` outside `src/lib/httpClient/**`. Reuse query/mutation helpers, Auth0 utilities, and shared types.
 - Do not duplicate type definitions. Add or extend files under `src/types` when a type is shared.
 - Keep client/server boundaries clear in Next.js. Add `"use client"` only where browser APIs, hooks, or interactive state require it.
 - Validate external input in API routes. Prefer Zod where request shape matters.

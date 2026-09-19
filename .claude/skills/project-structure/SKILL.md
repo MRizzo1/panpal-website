@@ -62,3 +62,4 @@ src/modules/<Module>/
 - Query key constants live in `src/hooks/queriesMutations/<domain>/constants.ts`.
 - Auth0 client SDK: use `@auth0/nextjs-auth0/client` in client components, never `@auth0/nextjs-auth0`.
 - Auth0 middleware: `src/proxy.ts` is the Auth0 middleware entry point (not `middleware.ts`).
+- Outbound HTTP uses `src/lib/httpClient`. Raw `fetch` is only allowed inside that folder.

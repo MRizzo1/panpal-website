@@ -1,5 +1,9 @@
-import { auth0 } from '@/lib/auth0'
 import { NextRequest, NextResponse } from 'next/server'
+
+import { auth0 } from '@/lib/auth0'
+import { getRouteFetchError, httpClient } from '@/lib/httpClient'
+
+import type MediaResponse from '@/types/Media/MediaResponse.type'
 
 const API_URL = process.env.API_URL ?? 'http://localhost:8080'
 
@@ -16,25 +20,25 @@ export async function POST(
         const { token: accessToken } = await auth0.getAccessToken()
         const { id } = await params
 
-        const response = await fetch(`${API_URL}/media/${id}/analyze`, {
-            method: 'POST',
-            headers: {
-                Authorization: `Bearer ${accessToken}`,
-                'Content-Type': 'application/json',
-            },
-        })
+        const response = await httpClient.post<MediaResponse, undefined>(
+            `${API_URL}/media/${id}/analyze`,
+            undefined,
+            {
+                headers: { Authorization: `Bearer ${accessToken}` },
+                withCredentials: false,
+            }
+        )
 
-        if (!response.ok) {
-            const errorText = await response.text()
+        return NextResponse.json(response.data)
+    } catch (error) {
+        const routeError = getRouteFetchError(error)
+        if (routeError) {
             return NextResponse.json(
-                { error: errorText },
-                { status: response.status }
+                { error: routeError.message },
+                { status: routeError.status }
             )
         }
 
-        const data = await response.json()
-        return NextResponse.json(data)
-    } catch (error) {
         console.error('Error re-analyzing media:', error)
         return NextResponse.json(
             { error: 'Internal server error' },

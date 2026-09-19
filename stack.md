@@ -39,6 +39,7 @@ This is the source of truth for project-level technical choices. Update it when 
 - Use lucide-react for action icons.
 - Use existing Auth0 helpers before adding auth abstractions.
 - Keep route handlers narrow: parse input, call shared logic, return predictable responses.
+- Use `src/lib/httpClient` for outbound HTTP. Do not add raw `fetch` in routes, services, hooks, or components.
 
 ## Decisions
 

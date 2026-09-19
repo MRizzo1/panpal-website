@@ -42,6 +42,7 @@ Walk every changed file. Confirm the relevant items:
 - Upload inputs are validated for type, size, and expected shape when relevant.
 - Errors do not expose secrets, tokens, provider internals, or stack traces.
 - Environment variables are not exposed client-side unless intended.
+- New `fetch(` outside `src/lib/httpClient/**` is a Must Fix.
 
 ## AI Cooking Helper
 

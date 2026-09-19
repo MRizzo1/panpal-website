@@ -62,7 +62,7 @@ src/proxy.ts      — Auth0 middleware entry point
 
 - **Auth0:** `src/lib/auth0/` — session handling, login/logout, protected routes.
 - **API routes:** `src/app/api/` — Next.js route handlers for backend communication.
-- **HTTP client:** `src/lib/httpClient/` — shared fetch wrapper.
+- **HTTP client:** `src/lib/httpClient/` — required HTTP client; do not call `fetch` in routes or services.
 - **State:** `src/lib/stores/` — Zustand stores for client state.
 - **Validation:** `src/lib/validator/` — Zod schemas at boundaries.
 

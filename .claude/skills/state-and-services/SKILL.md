@@ -48,9 +48,13 @@ src/hooks/queriesMutations/<domain>/
   constants.ts
 ```
 
-## HTTP Helpers
+## HTTP Client
 
-- Reuse `src/lib/httpClient` and common query/mutation helpers when they fit.
+- All outbound HTTP in app, service, hook, and API-route code uses `httpClient` from `src/lib/httpClient`.
+- Do not call `fetch(` outside `src/lib/httpClient/**`.
 - Keep return types explicit.
 - Keep cancellation/error behavior consistent with existing helpers.
-- Do not call `fetch` or third-party clients directly from many places when a local helper already exists.
+- Client services call Next.js `/api/*` with default credentials.
+- API routes calling `API_URL` pass `Authorization: Bearer` and `withCredentials: false`, then map `FetchError` through `getRouteFetchError` to `{ error: string }`.
+- Allowed exceptions: `httpClient` internals, and third-party SDKs we do not own (Auth0, Next.js).
+- Do not add Axios, ky, or a second HTTP wrapper.

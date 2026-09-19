@@ -1,5 +1,9 @@
-import { auth0 } from '@/lib/auth0'
 import { NextResponse } from 'next/server'
+
+import { auth0 } from '@/lib/auth0'
+import { getRouteFetchError, httpClient } from '@/lib/httpClient'
+
+import type User from '@/types/Auth/User.type'
 
 const API_URL = process.env.API_URL ?? 'http://localhost:8080'
 
@@ -12,24 +16,24 @@ export async function GET() {
 
         const { token: accessToken } = await auth0.getAccessToken()
 
-        const response = await fetch(`${API_URL}/auth/me`, {
-            headers: {
-                Authorization: `Bearer ${accessToken}`,
-                'Content-Type': 'application/json',
-            },
-        })
+        const response = await httpClient.get<User, undefined>(
+            `${API_URL}/auth/me`,
+            {
+                headers: { Authorization: `Bearer ${accessToken}` },
+                withCredentials: false,
+            }
+        )
 
-        if (!response.ok) {
-            const errorText = await response.text()
+        return NextResponse.json(response.data)
+    } catch (error) {
+        const routeError = getRouteFetchError(error)
+        if (routeError) {
             return NextResponse.json(
-                { error: errorText },
-                { status: response.status }
+                { error: routeError.message },
+                { status: routeError.status }
             )
         }
 
-        const data = await response.json()
-        return NextResponse.json(data)
-    } catch (error) {
         console.error('Error fetching current user:', error)
         return NextResponse.json(
             { error: 'Internal server error' },
@@ -46,28 +50,27 @@ export async function PUT(request: Request) {
         }
 
         const { token: accessToken } = await auth0.getAccessToken()
-        const body = await request.json()
+        const body: { email?: string; displayName?: string } =
+            await request.json()
 
-        const response = await fetch(`${API_URL}/auth/me`, {
-            method: 'PUT',
-            headers: {
-                Authorization: `Bearer ${accessToken}`,
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(body),
+        const response = await httpClient.put<
+            User,
+            { email?: string; displayName?: string }
+        >(`${API_URL}/auth/me`, body, {
+            headers: { Authorization: `Bearer ${accessToken}` },
+            withCredentials: false,
         })
 
-        if (!response.ok) {
-            const errorText = await response.text()
+        return NextResponse.json(response.data)
+    } catch (error) {
+        const routeError = getRouteFetchError(error)
+        if (routeError) {
             return NextResponse.json(
-                { error: errorText },
-                { status: response.status }
+                { error: routeError.message },
+                { status: routeError.status }
             )
         }
 
-        const data = await response.json()
-        return NextResponse.json(data)
-    } catch (error) {
         console.error('Error updating user:', error)
         return NextResponse.json(
             { error: 'Internal server error' },

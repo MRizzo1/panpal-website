@@ -19,6 +19,6 @@ trigger: always_on
 - **Code Quality**: Follow best practices and maintain clean, readable, and maintainable code.
 - **Modularize**: Keep components small and focused on a single responsibility.
 - **Reusability**: Create reusable components and utilities to avoid code duplication.
-- **Calls to API**: Always use the services defined in `src/services` to make API calls and httpClient from `src/lib/httpClient`. Then, use the queries and mutations from `src/hooks` to consume the data, create one if missing any.
+- **Calls to API**: Always use the services defined in `src/lib/services` and `httpClient` from `src/lib/httpClient` for outbound HTTP, including API routes. Do not call `fetch(` outside `src/lib/httpClient/**`. Then, use the queries and mutations from `src/hooks` to consume the data, create one if missing any.
 - **State Management**: Use Zustand for global state management. Avoid prop drilling.
 - **Shadcn**: Use shadcn components for UI elements. Do not create custom components for basic UI elements. If a component is complex, like Drag and Drop for upload files, user modern dependency.

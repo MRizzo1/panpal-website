@@ -4,8 +4,11 @@ import Image from 'next/image'
 import { useCallback, useState } from 'react'
 import { Upload, X, Loader2 } from 'lucide-react'
 import Dropzone from 'react-dropzone'
-import { Button } from '@/widgets/Button'
+
+import { cn } from '@/lib/utils'
 import { useUploadMedia } from '@/hooks/queriesMutations/media/use-media-mutations'
+import { Button } from '@/widgets/Button'
+import { Card } from '@/widgets/Card'
 import {
     ACCEPTED_TYPES,
     DROPZONE_ACCEPT,
@@ -15,6 +18,19 @@ import {
 
 interface MediaUploaderProps {
     onUploadSuccess?: () => void
+}
+
+function formatFileSize(bytes: number): string {
+    if (bytes < 1024 * 1024) {
+        return `${(bytes / 1024).toFixed(1)} KB`
+    }
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+
+function formatFileType(mimeType: string): string {
+    const subtype = mimeType.split('/')[1]
+    if (!subtype) return mimeType
+    return subtype.toUpperCase()
 }
 
 export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
@@ -76,11 +92,12 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                 >
                     {({ getRootProps, getInputProps }) => (
                         <section
-                            className={`bg-uploader cursor-pointer rounded-2xl border-2 border-dashed p-10 text-center transition-all duration-200 ${
+                            className={cn(
+                                'bg-uploader border-border cursor-pointer rounded-xl border border-dashed p-10 text-center transition-colors duration-200',
                                 dragOver
-                                    ? 'border-foreground bg-primary/20 animate-wiggle'
-                                    : 'border-foreground/40 hover:border-foreground hover:bg-primary/10 hover:-translate-y-0.5'
-                            }`}
+                                    ? 'border-primary bg-primary/10'
+                                    : 'hover:border-primary hover:bg-primary/10'
+                            )}
                         >
                             <div {...getRootProps()}>
                                 <input {...getInputProps()} />
@@ -102,28 +119,37 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                     )}
                 </Dropzone>
             ) : (
-                <div className="space-y-4">
-                    <div className="border-foreground shadow-stamp relative overflow-hidden rounded-2xl border-2">
-                        <Image
-                            width={800}
-                            height={600}
-                            src={preview}
-                            alt="Preview"
-                            className="max-h-64 w-full object-cover"
-                        />
+                <Card className="gap-4 p-4">
+                    <div className="flex items-start gap-4">
+                        <div className="bg-uploader size-32 shrink-0 overflow-hidden rounded-lg">
+                            <Image
+                                width={128}
+                                height={128}
+                                src={preview}
+                                alt="Preview"
+                                className="size-full object-contain"
+                            />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                            <p className="truncate font-medium">
+                                {selectedFile?.name}
+                            </p>
+                            {selectedFile && (
+                                <p className="text-muted-foreground mt-1 text-sm">
+                                    {formatFileType(selectedFile.type)} ·{' '}
+                                    {formatFileSize(selectedFile.size)}
+                                </p>
+                            )}
+                        </div>
                         <Button
                             onClick={clearSelection}
                             variant="ghost"
                             size="icon"
-                            className="bg-background/90 hover:bg-background absolute top-2 right-2 rounded-full p-1"
                             aria-label="Remove selected image"
                         >
                             <X className="h-4 w-4" />
                         </Button>
                     </div>
-                    <p className="text-muted-foreground truncate text-sm">
-                        {selectedFile?.name}
-                    </p>
                     <Button
                         onClick={handleUpload}
                         disabled={uploadMutation.isPending}
@@ -146,7 +172,7 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                             Upload failed. Please try again.
                         </p>
                     )}
-                </div>
+                </Card>
             )}
         </div>
     )

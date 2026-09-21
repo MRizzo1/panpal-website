@@ -35,10 +35,8 @@ export function Sidebar() {
                                             asChild
                                             isActive={isActive}
                                             className={cn(
-                                                'transition-transform duration-150 ease-out',
-                                                isActive
-                                                    ? 'bg-primary text-primary-foreground border-foreground shadow-stamp-sm hover:bg-primary border-2 font-semibold'
-                                                    : 'hover:translate-x-0.5'
+                                                isActive &&
+                                                    'bg-primary/15 text-foreground hover:bg-primary/20 font-medium'
                                             )}
                                         >
                                             <Link href={item.href}>

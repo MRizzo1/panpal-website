@@ -20,7 +20,7 @@ const sizeStyles = {
 
 export function StatusBadge({ status, size = 'sm' }: StatusBadgeProps) {
     const s = sizeStyles[size]
-    const baseChip = `border-foreground inline-flex items-center gap-1 rounded-full border-2 font-semibold ${s.chip}`
+    const baseChip = `border-border inline-flex items-center gap-1 rounded-full border font-medium ${s.chip}`
 
     switch (status) {
         case 'PENDING':
@@ -32,9 +32,7 @@ export function StatusBadge({ status, size = 'sm' }: StatusBadgeProps) {
             )
         case 'COMPLETED':
             return (
-                <span
-                    className={`${baseChip} animate-pop-in bg-green-100 text-green-800`}
-                >
+                <span className={`${baseChip} bg-chart-4/15 text-foreground`}>
                     <CheckCircle className={s.icon} />
                     Complete
                 </span>

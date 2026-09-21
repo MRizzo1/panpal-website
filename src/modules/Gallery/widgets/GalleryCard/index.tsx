@@ -25,7 +25,7 @@ export function GalleryCard({ media }: GalleryCardProps) {
 
     return (
         <Card
-            className="cursor-pointer overflow-hidden hover:-translate-y-1 hover:rotate-[-1deg]"
+            className="cursor-pointer overflow-hidden p-0 hover:shadow-md"
             onClick={() => router.push(`/analysis/${media.id}`)}
         >
             <div className="relative">
@@ -39,11 +39,11 @@ export function GalleryCard({ media }: GalleryCardProps) {
                 {media.status === 'PENDING' && (
                     <div
                         aria-hidden
-                        className="animate-shimmer-soft pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,transparent_30%,var(--brand-amber)/0.35_50%,transparent_70%)] bg-[length:200%_100%]"
+                        className="bg-primary/10 pointer-events-none absolute inset-0 animate-pulse"
                     />
                 )}
                 {media.isDangerous && (
-                    <div className="bg-destructive text-destructive-foreground border-foreground animate-wiggle absolute top-2 left-2 flex items-center gap-1 rounded-full border-2 p-1.5 text-xs font-medium">
+                    <div className="bg-destructive text-destructive-foreground absolute top-2 left-2 flex items-center gap-1 rounded-full p-1.5 text-xs font-medium">
                         <AlertTriangle className="h-3 w-3" />
                     </div>
                 )}

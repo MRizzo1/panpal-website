@@ -36,6 +36,7 @@
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
+    --color-uploader: var(--uploader);
 
     /* Brand Aliases */
     --color-brand-pink: var(--brand-pink);
@@ -43,71 +44,22 @@
     --color-brand-espresso: var(--brand-espresso);
     --color-brand-dough: var(--brand-dough);
 
-    /* Pixel Art Radius Overrides */
     --radius-sm: calc(var(--radius) - 4px);
     --radius-md: calc(var(--radius) - 2px);
     --radius-lg: var(--radius);
     --radius-xl: calc(var(--radius) + 4px);
     --radius-2xl: calc(var(--radius) + 8px);
 
-    /* Cooking Mama: stamp/sticker shadow tokens (color adapts per mode) */
-    --shadow-stamp: 3px 3px 0 0 var(--stamp-color);
-    --shadow-stamp-lg: 5px 5px 0 0 var(--stamp-color);
-    --shadow-stamp-sm: 2px 2px 0 0 var(--stamp-color);
-
-    /* Cooking Mama: motion utilities */
-    --animate-wiggle: wiggle 0.6s ease-in-out;
-    --animate-pop-in: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    --animate-bounce-soft: bounce-soft 2.4s ease-in-out infinite;
-    --animate-shimmer-soft: shimmer-soft 2s linear infinite;
-
-    @keyframes wiggle {
-        0%,
-        100% {
-            transform: rotate(0deg);
-        }
-        25% {
-            transform: rotate(-3deg);
-        }
-        75% {
-            transform: rotate(3deg);
-        }
-    }
-    @keyframes pop-in {
-        0% {
-            transform: scale(0.8);
-            opacity: 0;
-        }
-        100% {
-            transform: scale(1);
-            opacity: 1;
-        }
-    }
-    @keyframes bounce-soft {
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-4px);
-        }
-    }
-    @keyframes shimmer-soft {
-        0% {
-            background-position: -200% 0;
-        }
-        100% {
-            background-position: 200% 0;
-        }
-    }
+    --shadow-sm: var(--elevation-sm);
+    --shadow-md: var(--elevation-md);
+    --shadow-lg: var(--elevation-lg);
 }
 
 :root {
-    /* Reduced radius for "blocky" pixel art feel */
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
     /* --- BRAND PALETTE --- */
-    /* #FF9EAA - Cotton Candy (Buttons/Accents/Borders) */
+    /* #FF9EAA - Cotton Candy (Buttons/Accents) */
     --brand-pink: oklch(0.77 0.14 18);
 
     /* #FFBF00 - Honey Amber (Buttons/Primary) */
@@ -169,9 +121,9 @@
     --destructive: var(--brand-chili);
     --destructive-foreground: var(--brand-milk);
 
-    /* Borders: Pink */
-    --border: var(--brand-espresso);
-    --input: var(--brand-espresso);
+    /* Hairline chrome: low-chroma espresso, not a full outline */
+    --border: oklch(0.78 0.03 55);
+    --input: oklch(0.78 0.03 55);
     --ring: var(--brand-amber);
 
     /* Charts */
@@ -188,11 +140,13 @@
     --sidebar-primary-foreground: var(--brand-espresso);
     --sidebar-accent: var(--brand-milk);
     --sidebar-accent-foreground: var(--brand-espresso);
-    --sidebar-border: var(--brand-espresso);
+    --sidebar-border: oklch(0.78 0.03 55);
     --sidebar-ring: var(--brand-amber);
 
-    /* Cooking Mama: stamp shadow color (espresso on light, dough on dark) */
-    --stamp-color: var(--brand-espresso);
+    /* Soft ambient elevation (espresso at low opacity) */
+    --elevation-sm: 0 1px 2px 0 oklch(0.34 0.05 48 / 0.08);
+    --elevation-md: 0 4px 12px 0 oklch(0.34 0.05 48 / 0.1);
+    --elevation-lg: 0 8px 24px 0 oklch(0.34 0.05 48 / 0.12);
 }
 
 .dark {
@@ -225,9 +179,9 @@
 
     --destructive: oklch(0.6 0.18 23);
 
-    /* Borders become Dough to contrast against dark BG */
-    --border: oklch(0.45 0.04 50);
-    --input: var(--brand-espresso);
+    /* Hairline chrome: raised chroma so borders still read on espresso */
+    --border: oklch(0.5 0.04 50);
+    --input: oklch(0.5 0.04 50);
     --ring: var(--brand-amber);
 
     /* Sidebar Dark */
@@ -237,11 +191,13 @@
     --sidebar-primary-foreground: var(--brand-espresso);
     --sidebar-accent: var(--brand-pink);
     --sidebar-accent-foreground: var(--brand-espresso);
-    --sidebar-border: oklch(0.4 0.04 50);
+    --sidebar-border: oklch(0.45 0.04 50);
     --sidebar-ring: var(--brand-amber);
 
-    /* Stamp shadow becomes dough so it stays visible on the espresso background */
-    --stamp-color: var(--brand-dough);
+    /* Soft ambient elevation (dough at low opacity) */
+    --elevation-sm: 0 1px 2px 0 oklch(0.9832 0.0183 86.15 / 0.08);
+    --elevation-md: 0 4px 12px 0 oklch(0.9832 0.0183 86.15 / 0.1);
+    --elevation-lg: 0 8px 24px 0 oklch(0.9832 0.0183 86.15 / 0.14);
 }
 
 @layer base {
@@ -253,7 +209,6 @@
     }
 }
 
-/* Respect users who prefer reduced motion: kill the playful loops and one-shots. */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

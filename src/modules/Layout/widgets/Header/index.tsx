@@ -25,13 +25,13 @@ export function Header() {
         'Chef'
 
     return (
-        <header className="bg-card border-border border-b-2">
+        <header className="bg-card border-border border-b">
             <div className="container mx-auto flex items-center justify-between px-4 py-4">
                 <div className="flex items-center gap-2">
-                    <div className="bg-secondary border-foreground shadow-stamp-sm animate-pop-in flex h-9 w-9 items-center justify-center rounded-full border-2">
+                    <div className="bg-secondary/80 flex h-9 w-9 items-center justify-center rounded-full">
                         <ChefHat className="text-foreground h-5 w-5" />
                     </div>
-                    <h1 className="text-xl font-extrabold tracking-tight">
+                    <h1 className="text-xl font-semibold tracking-tight">
                         PanPal
                     </h1>
                 </div>

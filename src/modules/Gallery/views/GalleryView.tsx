@@ -4,6 +4,7 @@ import { ChefHat, CookingPot, UtensilsCrossed } from 'lucide-react'
 
 import { useAuthGuard } from '@/hooks/use-auth-guard'
 import { useListMedia } from '@/hooks/queriesMutations/media/use-media-queries'
+import { Skeleton } from '@/widgets/Skeleton'
 
 import { GalleryCard } from '../widgets/GalleryCard'
 
@@ -26,10 +27,8 @@ export function GalleryView() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-2xl font-extrabold tracking-tight">
-                    <span className="bg-secondary/60 relative inline-block px-1">
-                        Gallery
-                    </span>
+                <h1 className="text-2xl font-semibold tracking-tight">
+                    Gallery
                 </h1>
                 <p className="text-muted-foreground mt-2 text-sm">
                     All the dishes you have shared with PanPal.
@@ -39,10 +38,7 @@ export function GalleryView() {
             {mediaLoading ? (
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                     {[1, 2, 3, 4].map((i) => (
-                        <div
-                            key={i}
-                            className="bg-muted border-foreground/20 h-52 animate-pulse rounded-2xl border-2"
-                        />
+                        <Skeleton key={i} className="h-52 rounded-xl" />
                     ))}
                 </div>
             ) : uploads.length > 0 ? (
@@ -54,9 +50,9 @@ export function GalleryView() {
             ) : (
                 <div className="text-muted-foreground py-16 text-center">
                     <div className="mb-4 flex items-center justify-center gap-3">
-                        <UtensilsCrossed className="text-secondary h-10 w-10 -rotate-12 opacity-60" />
-                        <ChefHat className="text-foreground animate-bounce-soft h-16 w-16 opacity-80" />
-                        <CookingPot className="text-primary h-10 w-10 rotate-12 opacity-60" />
+                        <UtensilsCrossed className="text-secondary h-10 w-10 opacity-60" />
+                        <ChefHat className="text-foreground h-16 w-16 opacity-80" />
+                        <CookingPot className="text-primary h-10 w-10 opacity-60" />
                     </div>
                     <p className="text-foreground text-lg font-semibold">
                         No dishes yet!

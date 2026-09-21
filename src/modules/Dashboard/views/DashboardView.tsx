@@ -28,10 +28,8 @@ export function DashboardView() {
     return (
         <div className="space-y-8">
             <div>
-                <h1 className="text-2xl font-extrabold tracking-tight">
-                    <span className="bg-secondary/60 relative inline-block px-1">
-                        Upload
-                    </span>
+                <h1 className="text-2xl font-semibold tracking-tight">
+                    Upload
                 </h1>
                 <p className="text-muted-foreground mt-2 text-sm">
                     Snap a photo of your dish for a friendly AI taste-test.

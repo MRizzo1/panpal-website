@@ -87,10 +87,8 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                     <ArrowLeft className="mr-1 h-4 w-4" />
                     Back
                 </Button>
-                <h1 className="text-2xl font-extrabold tracking-tight">
-                    <span className="bg-secondary/60 relative inline-block px-1">
-                        {media.title ?? 'Analysis Details'}
-                    </span>
+                <h1 className="text-2xl font-semibold tracking-tight">
+                    {media.title ?? 'Analysis Details'}
                 </h1>
             </div>
 
@@ -105,7 +103,7 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                             className="h-auto w-full object-cover"
                         />
                         {media.isDangerous && (
-                            <div className="bg-destructive text-destructive-foreground border-foreground animate-wiggle absolute top-4 left-4 flex items-center gap-2 rounded-full border-2 px-3 py-2 text-sm font-semibold">
+                            <div className="bg-destructive text-destructive-foreground absolute top-4 left-4 flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium">
                                 <AlertTriangle className="h-4 w-4" />
                                 Safety Warning
                             </div>
@@ -141,7 +139,7 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                             {media.status === 'COMPLETED' && (
                                 <>
                                     {media.score !== null && (
-                                        <div className="bg-primary/10 border-foreground shadow-stamp-sm animate-pop-in rounded-xl border-2 p-4">
+                                        <div className="bg-primary/10 rounded-xl p-4">
                                             <h3 className="text-foreground mb-2 text-sm font-semibold">
                                                 Score
                                             </h3>

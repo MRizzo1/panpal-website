@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import { Loader2, RefreshCw, Trash2, AlertTriangle } from 'lucide-react'
 
 import {
@@ -26,13 +27,17 @@ interface MediaCardProps {
 }
 
 export function MediaCard({ media, onDeleteSuccess }: MediaCardProps) {
+    const router = useRouter()
     const reanalyzeMutation = useReanalyzeMedia()
     const deleteMutation = useDeleteMedia()
 
     const isLoading = reanalyzeMutation.isPending || deleteMutation.isPending
 
     return (
-        <Card className="overflow-hidden">
+        <Card
+            className="cursor-pointer overflow-hidden p-0 pb-6 hover:shadow-md"
+            onClick={() => router.push(`/analysis/${media.id}`)}
+        >
             <div className="relative">
                 <Image
                     width={800}
@@ -42,7 +47,7 @@ export function MediaCard({ media, onDeleteSuccess }: MediaCardProps) {
                     className="h-48 w-full object-cover"
                 />
                 {media.isDangerous && (
-                    <div className="bg-destructive text-destructive-foreground border-foreground animate-wiggle absolute top-2 left-2 flex items-center gap-1 rounded-full border-2 px-2 py-1 text-xs font-semibold">
+                    <div className="bg-destructive text-destructive-foreground absolute top-2 left-2 flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium">
                         <AlertTriangle className="h-3 w-3" />
                         Safety Warning
                     </div>
@@ -103,7 +108,10 @@ export function MediaCard({ media, onDeleteSuccess }: MediaCardProps) {
                     <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => reanalyzeMutation.mutate(media.id)}
+                        onClick={(event) => {
+                            event.stopPropagation()
+                            reanalyzeMutation.mutate(media.id)
+                        }}
                         disabled={isLoading}
                     >
                         {reanalyzeMutation.isPending ? (
@@ -116,7 +124,8 @@ export function MediaCard({ media, onDeleteSuccess }: MediaCardProps) {
                     <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => {
+                        onClick={(event) => {
+                            event.stopPropagation()
                             if (
                                 confirm('Are you sure you want to delete this?')
                             ) {

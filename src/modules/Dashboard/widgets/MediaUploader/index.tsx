@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useCallback, useState } from 'react'
-import { Upload, X, Loader2 } from 'lucide-react'
+import { Upload, X, Loader2, ArrowRight } from 'lucide-react'
 import Dropzone from 'react-dropzone'
 
 import { cn } from '@/lib/utils'
@@ -81,7 +81,7 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
     }
 
     return (
-        <div>
+        <div className="flex min-h-0 flex-col space-y-5">
             {!preview ? (
                 <Dropzone
                     accept={DROPZONE_ACCEPT}
@@ -93,7 +93,7 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                     {({ getRootProps, getInputProps }) => (
                         <section
                             className={cn(
-                                'bg-uploader border-border cursor-pointer rounded-xl border border-dashed p-10 text-center transition-colors duration-200',
+                                'bg-uploader border-border flex flex-1 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-10 py-16 text-center transition-colors duration-200',
                                 dragOver
                                     ? 'border-primary bg-primary/10'
                                     : 'hover:border-primary hover:bg-primary/10'
@@ -101,17 +101,32 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                         >
                             <div {...getRootProps()}>
                                 <input {...getInputProps()} />
-                                <Upload
-                                    className={`text-foreground mx-auto h-10 w-10 transition-transform ${
-                                        dragOver ? 'scale-110' : ''
-                                    }`}
-                                />
-                                <p className="mt-3 text-sm font-semibold">
-                                    Drag & drop your photo here, or click to
-                                    browse
+                                <div className="bg-background mx-auto flex h-16 w-16 items-center justify-center rounded-full">
+                                    <Upload
+                                        className={cn(
+                                            'text-foreground h-7 w-7 transition-transform',
+                                            dragOver && 'scale-110'
+                                        )}
+                                    />
+                                </div>
+                                <p className="font-display mt-5 text-xl">
+                                    Drop your dish here
                                 </p>
-                                <p className="text-muted-foreground mt-1 text-xs">
-                                    JPEG, PNG, WebP, or GIF up to {MAX_SIZE_MB}
+                                <p className="text-muted-foreground mt-2 text-sm">
+                                    A photo of what you&rsquo;re making.
+                                    We&rsquo;ll take it from there.
+                                </p>
+                                <Button
+                                    variant="default"
+                                    size="sm"
+                                    className="mt-5 rounded-full px-6"
+                                    type="button"
+                                    onClick={(e) => e.stopPropagation()}
+                                >
+                                    Browse files
+                                </Button>
+                                <p className="text-muted-foreground mt-3 text-xs">
+                                    {FILE_LABELS.join(', ')} up to {MAX_SIZE_MB}
                                     MB
                                 </p>
                             </div>
@@ -162,8 +177,8 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                             </>
                         ) : (
                             <>
-                                <Upload className="mr-2 h-4 w-4" />
-                                Upload & Get Feedback
+                                Review my cooking
+                                <ArrowRight className="ml-2 h-4 w-4" />
                             </>
                         )}
                     </Button>

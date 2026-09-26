@@ -85,23 +85,13 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
               }
 
     return (
-        <div className="space-y-6">
-            {/* Header */}
+        <div className="space-y-8">
+            {/* Back + actions */}
             <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => router.back()}
-                    >
-                        <ArrowLeft className="mr-1 h-4 w-4" />
-                        Back
-                    </Button>
-                    <h1 className="text-2xl font-semibold tracking-tight">
-                        {media.title ?? 'Analysis Details'}
-                    </h1>
-                    <StatusBadge status={media.status} size="md" />
-                </div>
+                <Button variant="ghost" size="sm" onClick={() => router.back()}>
+                    <ArrowLeft className="mr-1 h-4 w-4" />
+                    Back
+                </Button>
                 <div className="flex gap-3">
                     <Button
                         variant="outline"
@@ -129,6 +119,19 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                         )}
                         Delete
                     </Button>
+                </div>
+            </div>
+
+            {/* Section label + title */}
+            <div>
+                <p className="text-secondary text-xs font-semibold tracking-[0.15em] uppercase">
+                    Analysis
+                </p>
+                <div className="mt-2 flex items-center gap-4">
+                    <h1 className="font-display text-3xl tracking-tight lg:text-4xl">
+                        {media.title ?? 'Analysis Details'}
+                    </h1>
+                    <StatusBadge status={media.status} size="md" />
                 </div>
             </div>
 
@@ -215,7 +218,7 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                 </Card>
             )}
 
-            {/* Overview card */}
+            {/* Overview */}
             {media.status === 'COMPLETED' && media.advice && (
                 <Card>
                     <CardHeader>
@@ -235,12 +238,13 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                 <div className="grid gap-4 sm:grid-cols-2">
                     {media.sections.map((section) => {
                         const meta = SECTION_META[section.category]
-                        const Icon = meta.icon
                         return (
                             <Card key={section.category}>
                                 <CardHeader>
-                                    <CardTitle className="flex items-center gap-1.5 text-base">
-                                        <Icon className="text-secondary h-4 w-4" />
+                                    <CardTitle className="flex items-center gap-2 text-base">
+                                        <span className="text-secondary font-display text-lg font-semibold">
+                                            {meta.number}
+                                        </span>
                                         {meta.label}
                                     </CardTitle>
                                 </CardHeader>

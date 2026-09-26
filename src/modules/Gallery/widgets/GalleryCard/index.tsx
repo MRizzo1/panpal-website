@@ -25,7 +25,7 @@ export function GalleryCard({ media }: GalleryCardProps) {
 
     return (
         <Card
-            className="cursor-pointer overflow-hidden p-0 hover:shadow-md"
+            className="cursor-pointer overflow-hidden border-transparent p-0 shadow-sm hover:shadow-md"
             onClick={() => router.push(`/analysis/${media.id}`)}
         >
             <div className="relative">
@@ -34,7 +34,7 @@ export function GalleryCard({ media }: GalleryCardProps) {
                     alt={media.title ?? 'Uploaded dish'}
                     width={400}
                     height={300}
-                    className="h-40 w-full object-cover"
+                    className="h-44 w-full object-cover"
                 />
                 {media.status === 'PENDING' && (
                     <div

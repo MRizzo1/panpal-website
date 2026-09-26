@@ -15,7 +15,7 @@ export function UploadList() {
 
     return (
         <section>
-            <h2 className="mb-4 text-xl font-semibold tracking-tight">
+            <h2 className="font-display mb-4 text-2xl tracking-tight">
                 Your Dishes
             </h2>
 

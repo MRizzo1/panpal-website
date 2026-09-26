@@ -14,7 +14,7 @@ export function AppLayout({ children }: AppLayoutProps) {
             <Sidebar />
             <SidebarInset>
                 <Header />
-                <main className="flex-1 p-6">{children}</main>
+                <main className="flex-1 p-6 lg:p-10">{children}</main>
             </SidebarInset>
         </SidebarProvider>
     )

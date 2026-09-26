@@ -25,9 +25,12 @@ export function GalleryView() {
     const uploads = data?.medias ?? []
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-8">
             <div>
-                <h1 className="text-2xl font-semibold tracking-tight">
+                <p className="text-secondary text-xs font-semibold tracking-[0.15em] uppercase">
+                    Your Dishes
+                </p>
+                <h1 className="font-display mt-2 text-3xl tracking-tight lg:text-4xl">
                     Gallery
                 </h1>
                 <p className="text-muted-foreground mt-2 text-sm">

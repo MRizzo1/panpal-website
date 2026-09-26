@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import {
@@ -25,8 +26,11 @@ import {
     CardHeader,
     CardTitle,
 } from '@/widgets/Card'
+import { ConfirmationModal } from '@/widgets/ConfirmationModal'
 import { ScoreDisplay } from '@/widgets/ScoreDisplay'
 import { StatusBadge } from '@/widgets/StatusBadge'
+
+import { SECTION_META } from '../utils/constants'
 
 interface AnalysisDetailViewProps {
     id: string
@@ -38,6 +42,9 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
     const { data: media, isLoading: mediaLoading } = useGetMedia({ id })
     const reanalyzeMutation = useReanalyzeMedia()
     const deleteMutation = useDeleteMedia()
+    const [confirmAction, setConfirmAction] = useState<
+        'delete' | 'reanalyze' | null
+    >(null)
 
     if (authLoading || mediaLoading) {
         return (
@@ -67,14 +74,20 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
     }
 
     const isLoading = reanalyzeMutation.isPending || deleteMutation.isPending
-
-    const handleDelete = () => {
-        if (confirm('Are you sure you want to delete this analysis?')) {
-            deleteMutation.mutate(media.id, {
-                onSuccess: () => router.push('/gallery'),
-            })
-        }
-    }
+    const confirmCopy =
+        confirmAction === 'delete'
+            ? {
+                  title: 'Delete this analysis?',
+                  description: 'This cannot be undone.',
+                  confirmLabel: 'Delete',
+                  confirmVariant: 'destructive' as const,
+              }
+            : {
+                  title: 'Re-analyze this dish?',
+                  description: 'The current analysis will be replaced.',
+                  confirmLabel: 'Re-analyze',
+                  confirmVariant: 'default' as const,
+              }
 
     return (
         <div className="space-y-6">
@@ -153,11 +166,36 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                                         <div>
                                             <h3 className="text-foreground mb-2 flex items-center gap-1.5 text-sm font-semibold">
                                                 <Leaf className="text-secondary h-4 w-4" />
-                                                AI Feedback
+                                                Overview
                                             </h3>
                                             <p className="leading-relaxed">
                                                 {media.advice}
                                             </p>
+                                        </div>
+                                    )}
+                                    {media.sections.length > 0 && (
+                                        <div className="space-y-3 pt-2">
+                                            {media.sections.map((section) => {
+                                                const meta =
+                                                    SECTION_META[
+                                                        section.category
+                                                    ]
+                                                const Icon = meta.icon
+                                                return (
+                                                    <div
+                                                        key={section.category}
+                                                        className="bg-muted/50 rounded-xl p-4"
+                                                    >
+                                                        <h4 className="text-foreground mb-1.5 flex items-center gap-1.5 text-sm font-semibold">
+                                                            <Icon className="text-secondary h-4 w-4" />
+                                                            {meta.label}
+                                                        </h4>
+                                                        <p className="text-muted-foreground text-sm leading-relaxed">
+                                                            {section.text}
+                                                        </p>
+                                                    </div>
+                                                )
+                                            })}
                                         </div>
                                     )}
                                 </>
@@ -181,7 +219,7 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                     <div className="flex gap-3">
                         <Button
                             variant="outline"
-                            onClick={() => reanalyzeMutation.mutate(media.id)}
+                            onClick={() => setConfirmAction('reanalyze')}
                             disabled={isLoading}
                         >
                             {reanalyzeMutation.isPending ? (
@@ -193,7 +231,7 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                         </Button>
                         <Button
                             variant="destructive"
-                            onClick={handleDelete}
+                            onClick={() => setConfirmAction('delete')}
                             disabled={isLoading}
                         >
                             {deleteMutation.isPending ? (
@@ -206,6 +244,32 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                     </div>
                 </div>
             </div>
+            <ConfirmationModal
+                open={confirmAction !== null}
+                onOpenChange={(open) => {
+                    if (!open) setConfirmAction(null)
+                }}
+                title={confirmCopy.title}
+                description={confirmCopy.description}
+                confirmLabel={confirmCopy.confirmLabel}
+                confirmVariant={confirmCopy.confirmVariant}
+                isConfirming={
+                    confirmAction === 'delete'
+                        ? deleteMutation.isPending
+                        : reanalyzeMutation.isPending
+                }
+                onConfirm={() => {
+                    if (confirmAction === 'delete') {
+                        deleteMutation.mutate(media.id, {
+                            onSuccess: () => router.push('/gallery'),
+                        })
+                    } else if (confirmAction === 'reanalyze') {
+                        reanalyzeMutation.mutate(media.id, {
+                            onSuccess: () => setConfirmAction(null),
+                        })
+                    }
+                }}
+            />
         </div>
     )
 }

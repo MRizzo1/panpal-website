@@ -10,6 +10,7 @@ import {
     AlertTriangle,
     ArrowLeft,
     Leaf,
+    Calendar,
 } from 'lucide-react'
 
 import { useAuthGuard } from '@/hooks/use-auth-guard'
@@ -19,13 +20,7 @@ import {
     useDeleteMedia,
 } from '@/hooks/queriesMutations/media/use-media-mutations'
 import { Button } from '@/widgets/Button'
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from '@/widgets/Card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/widgets/Card'
 import { ConfirmationModal } from '@/widgets/ConfirmationModal'
 import { ScoreDisplay } from '@/widgets/ScoreDisplay'
 import { StatusBadge } from '@/widgets/StatusBadge'
@@ -91,29 +86,62 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center gap-4">
-                <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => router.push('/gallery')}
-                >
-                    <ArrowLeft className="mr-1 h-4 w-4" />
-                    Back
-                </Button>
-                <h1 className="text-2xl font-semibold tracking-tight">
-                    {media.title ?? 'Analysis Details'}
-                </h1>
+            {/* Header */}
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => router.back()}
+                    >
+                        <ArrowLeft className="mr-1 h-4 w-4" />
+                        Back
+                    </Button>
+                    <h1 className="text-2xl font-semibold tracking-tight">
+                        {media.title ?? 'Analysis Details'}
+                    </h1>
+                    <StatusBadge status={media.status} size="md" />
+                </div>
+                <div className="flex gap-3">
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setConfirmAction('reanalyze')}
+                        disabled={isLoading}
+                    >
+                        {reanalyzeMutation.isPending ? (
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        ) : (
+                            <RefreshCw className="mr-2 h-4 w-4" />
+                        )}
+                        Re-analyze
+                    </Button>
+                    <Button
+                        variant="destructive"
+                        size="sm"
+                        onClick={() => setConfirmAction('delete')}
+                        disabled={isLoading}
+                    >
+                        {deleteMutation.isPending ? (
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        ) : (
+                            <Trash2 className="mr-2 h-4 w-4" />
+                        )}
+                        Delete
+                    </Button>
+                </div>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-2">
-                <Card className="overflow-hidden p-0">
+            {/* Image + Score row */}
+            <div className="grid gap-6 lg:grid-cols-3">
+                <Card className="overflow-hidden p-0 lg:col-span-2">
                     <div className="relative">
                         <Image
                             src={media.fileUrl}
                             alt={media.title ?? 'Uploaded dish'}
                             width={800}
                             height={600}
-                            className="h-auto w-full object-cover"
+                            className="max-h-[400px] w-full object-cover"
                         />
                         {media.isDangerous && (
                             <div className="bg-destructive text-destructive-foreground absolute top-4 left-4 flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium">
@@ -124,126 +152,109 @@ export function AnalysisDetailView({ id }: AnalysisDetailViewProps) {
                     </div>
                 </Card>
 
-                <div className="space-y-4">
-                    <Card>
-                        <CardHeader>
-                            <div className="flex items-start justify-between gap-3">
-                                <div>
-                                    <CardTitle className="text-xl">
-                                        {media.title ?? 'Processing...'}
-                                    </CardTitle>
-                                    <CardDescription>
-                                        Uploaded on{' '}
-                                        {new Date(
-                                            media.createdAt
-                                        ).toLocaleDateString(undefined, {
-                                            year: 'numeric',
-                                            month: 'long',
-                                            day: 'numeric',
-                                            hour: '2-digit',
-                                            minute: '2-digit',
-                                        })}
-                                    </CardDescription>
-                                </div>
-                                <StatusBadge status={media.status} size="md" />
-                            </div>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            {media.status === 'COMPLETED' && (
-                                <>
-                                    {media.score !== null && (
-                                        <div className="bg-primary/10 rounded-xl p-4">
-                                            <h3 className="text-foreground mb-2 text-sm font-semibold">
-                                                Score
-                                            </h3>
-                                            <ScoreDisplay
-                                                score={media.score}
-                                                size="md"
-                                            />
-                                        </div>
-                                    )}
-                                    {media.advice && (
-                                        <div>
-                                            <h3 className="text-foreground mb-2 flex items-center gap-1.5 text-sm font-semibold">
-                                                <Leaf className="text-secondary h-4 w-4" />
-                                                Overview
-                                            </h3>
-                                            <p className="leading-relaxed">
-                                                {media.advice}
-                                            </p>
-                                        </div>
-                                    )}
-                                    {media.sections.length > 0 && (
-                                        <div className="space-y-3 pt-2">
-                                            {media.sections.map((section) => {
-                                                const meta =
-                                                    SECTION_META[
-                                                        section.category
-                                                    ]
-                                                const Icon = meta.icon
-                                                return (
-                                                    <div
-                                                        key={section.category}
-                                                        className="bg-muted/50 rounded-xl p-4"
-                                                    >
-                                                        <h4 className="text-foreground mb-1.5 flex items-center gap-1.5 text-sm font-semibold">
-                                                            <Icon className="text-secondary h-4 w-4" />
-                                                            {meta.label}
-                                                        </h4>
-                                                        <p className="text-muted-foreground text-sm leading-relaxed">
-                                                            {section.text}
-                                                        </p>
-                                                    </div>
-                                                )
-                                            })}
-                                        </div>
-                                    )}
-                                </>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Score</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        {media.status === 'COMPLETED' &&
+                        media.score !== null ? (
+                            <ScoreDisplay score={media.score} size="md" />
+                        ) : (
+                            <p className="text-muted-foreground text-sm">
+                                {media.status === 'PENDING'
+                                    ? 'Awaiting analysis...'
+                                    : 'No score available'}
+                            </p>
+                        )}
+                        <div className="text-muted-foreground flex items-center gap-1.5 text-sm">
+                            <Calendar className="h-3.5 w-3.5" />
+                            {new Date(media.createdAt).toLocaleDateString(
+                                undefined,
+                                {
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric',
+                                }
                             )}
-
-                            {media.status === 'PENDING' && (
-                                <div className="text-muted-foreground flex items-center gap-2">
-                                    <Loader2 className="h-5 w-5 animate-spin" />
-                                    AI is analyzing your dish...
-                                </div>
-                            )}
-
-                            {media.status === 'FAILED' && (
-                                <p className="text-destructive">
-                                    Analysis failed. Try re-analyzing your dish.
-                                </p>
-                            )}
-                        </CardContent>
-                    </Card>
-
-                    <div className="flex gap-3">
-                        <Button
-                            variant="outline"
-                            onClick={() => setConfirmAction('reanalyze')}
-                            disabled={isLoading}
-                        >
-                            {reanalyzeMutation.isPending ? (
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            ) : (
-                                <RefreshCw className="mr-2 h-4 w-4" />
-                            )}
-                            Re-analyze
-                        </Button>
-                        <Button
-                            variant="destructive"
-                            onClick={() => setConfirmAction('delete')}
-                            disabled={isLoading}
-                        >
-                            {deleteMutation.isPending ? (
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            ) : (
-                                <Trash2 className="mr-2 h-4 w-4" />
-                            )}
-                            Delete
-                        </Button>
-                    </div>
-                </div>
+                        </div>
+                    </CardContent>
+                </Card>
             </div>
+
+            {/* Status states */}
+            {media.status === 'PENDING' && (
+                <Card>
+                    <CardContent className="flex items-center gap-2 pt-6">
+                        <Loader2 className="h-5 w-5 animate-spin" />
+                        AI is analyzing your dish...
+                    </CardContent>
+                </Card>
+            )}
+
+            {media.status === 'FAILED' && (
+                <Card>
+                    <CardContent className="pt-6">
+                        <p className="text-destructive">
+                            Analysis failed. Try re-analyzing your dish.
+                        </p>
+                    </CardContent>
+                </Card>
+            )}
+
+            {/* Safety warning */}
+            {media.isDangerous && media.status === 'COMPLETED' && (
+                <Card className="border-destructive/50 bg-destructive/5">
+                    <CardContent className="flex items-center gap-3 pt-6">
+                        <AlertTriangle className="text-destructive h-5 w-5 shrink-0" />
+                        <p className="text-destructive text-sm font-medium">
+                            This dish has been flagged with a safety concern.
+                            Please review the safety section below.
+                        </p>
+                    </CardContent>
+                </Card>
+            )}
+
+            {/* Overview card */}
+            {media.status === 'COMPLETED' && media.advice && (
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-1.5">
+                            <Leaf className="text-secondary h-4 w-4" />
+                            Overview
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="leading-relaxed">{media.advice}</p>
+                    </CardContent>
+                </Card>
+            )}
+
+            {/* Section cards */}
+            {media.status === 'COMPLETED' && media.sections.length > 0 && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                    {media.sections.map((section) => {
+                        const meta = SECTION_META[section.category]
+                        const Icon = meta.icon
+                        return (
+                            <Card key={section.category}>
+                                <CardHeader>
+                                    <CardTitle className="flex items-center gap-1.5 text-base">
+                                        <Icon className="text-secondary h-4 w-4" />
+                                        {meta.label}
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <p className="text-muted-foreground text-sm leading-relaxed">
+                                        {section.text}
+                                    </p>
+                                </CardContent>
+                            </Card>
+                        )
+                    })}
+                </div>
+            )}
+
             <ConfirmationModal
                 open={confirmAction !== null}
                 onOpenChange={(open) => {

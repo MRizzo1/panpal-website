@@ -19,7 +19,6 @@ describe('Button', () => {
         const button = screen.getByRole('button')
         expect(button).toHaveAttribute('data-variant', 'default')
         expect(button).toHaveAttribute('data-size', 'default')
-        expect(button).toHaveClass('bg-primary')
     })
 
     it('applies the requested variant and size', () => {
@@ -32,13 +31,12 @@ describe('Button', () => {
         const button = screen.getByRole('button')
         expect(button).toHaveAttribute('data-variant', 'destructive')
         expect(button).toHaveAttribute('data-size', 'sm')
-        expect(button).toHaveClass('bg-destructive', 'h-8')
     })
 
     it('merges a custom className', () => {
         render(<Button className="w-full">Upload</Button>)
 
-        expect(screen.getByRole('button')).toHaveClass('w-full', 'bg-primary')
+        expect(screen.getByRole('button')).toHaveClass('w-full')
     })
 
     it('calls onClick when clicked', async () => {

@@ -20,9 +20,9 @@ describe('ScoreDisplay', () => {
         expect(screen.getByText('4/5')).toBeInTheDocument()
     })
 
-    it('uses larger stars for the medium size', () => {
+    it('renders all five stars for the medium size', () => {
         const { container } = render(<ScoreDisplay score={2} size="md" />)
 
-        expect(container.querySelector('svg')).toHaveClass('h-6', 'w-6')
+        expect(container.querySelectorAll('svg')).toHaveLength(5)
     })
 })

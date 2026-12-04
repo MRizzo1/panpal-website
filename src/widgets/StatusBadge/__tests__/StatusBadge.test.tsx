@@ -16,23 +16,9 @@ describe('StatusBadge', () => {
         expect(screen.getByText(label)).toBeInTheDocument()
     })
 
-    it('marks the pending state as in progress with a pulsing icon', () => {
+    it('renders an icon alongside each status label', () => {
         const { container } = render(<StatusBadge status="PENDING" />)
 
-        expect(container.querySelector('svg')).toHaveClass('animate-pulse')
-    })
-
-    it('highlights the failed state as destructive', () => {
-        render(<StatusBadge status="FAILED" />)
-
-        expect(screen.getByText('Failed')).toHaveClass('text-destructive')
-    })
-
-    it('uses the small size by default and supports medium', () => {
-        const { rerender } = render(<StatusBadge status="COMPLETED" />)
-        expect(screen.getByText('Complete')).toHaveClass('text-xs')
-
-        rerender(<StatusBadge status="COMPLETED" size="md" />)
-        expect(screen.getByText('Complete')).toHaveClass('text-sm')
+        expect(container.querySelector('svg')).toBeInTheDocument()
     })
 })

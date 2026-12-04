@@ -21,6 +21,7 @@ This is the source of truth for project-level technical choices. Update it when 
 - Validation: Zod.
 - Formatting: Prettier with Tailwind plugin.
 - Linting: ESLint with Next.js config.
+- Testing: Vitest + React Testing Library (jsdom), colocated `__tests__/` folders.
 
 ## Repository Layout
 
@@ -47,13 +48,13 @@ This is the source of truth for project-level technical choices. Update it when 
 - UI primitive strategy: local widgets wrapping Radix/React patterns.
 - Styling: Tailwind CSS.
 - App shell: protected authenticated dashboard/gallery experience.
+- Test strategy: Vitest + RTL, colocated `__tests__/`; MSW and Playwright deferred (`docs/decisions/2026-12-03-frontend-test-strategy.md`).
 
 ## TBD Decisions
 
 - Persistent database/storage provider.
 - Media object storage provider.
 - AI analysis provider and response contract.
-- Test strategy beyond lint/build checks.
 - Deployment environment and environment variable policy.
 
 When a feature depends on a TBD item, pause and make a decision in `docs/decisions/` before implementing broad infrastructure.

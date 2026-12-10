@@ -6,6 +6,7 @@ import { Upload, X, Loader2, ArrowRight } from 'lucide-react'
 import Dropzone from 'react-dropzone'
 
 import { cn } from '@/lib/utils'
+import FetchError from '@/lib/httpClient/classes/FetchError'
 import { useUploadMedia } from '@/hooks/queriesMutations/media/use-media-mutations'
 import { Button } from '@/widgets/Button'
 import { Card } from '@/widgets/Card'
@@ -25,6 +26,27 @@ function formatFileSize(bytes: number): string {
         return `${(bytes / 1024).toFixed(1)} KB`
     }
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+
+const GENERIC_UPLOAD_ERROR = 'Upload failed. Please try again.'
+
+// 400 and 413 carry a user-safe message from the backend (e.g. unsupported type, too large).
+function getUploadErrorMessage(error: unknown): string {
+    if (
+        error instanceof FetchError &&
+        (error.status === 400 || error.status === 413)
+    ) {
+        const data: unknown = error.data
+        if (
+            typeof data === 'object' &&
+            data !== null &&
+            'error' in data &&
+            typeof data.error === 'string'
+        ) {
+            return data.error
+        }
+    }
+    return GENERIC_UPLOAD_ERROR
 }
 
 function formatFileType(mimeType: string): string {
@@ -183,8 +205,11 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                         )}
                     </Button>
                     {uploadMutation.isError && (
-                        <p className="text-destructive text-center text-sm">
-                            Upload failed. Please try again.
+                        <p
+                            className="text-destructive text-center text-sm"
+                            data-testid="upload-error"
+                        >
+                            {getUploadErrorMessage(uploadMutation.error)}
                         </p>
                     )}
                 </Card>

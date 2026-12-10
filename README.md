@@ -1,6 +1,8 @@
 # PanPal Website
 
-PanPal is an AI-powered cooking helper. This repository is the Next.js App Router frontend that authenticates users, uploads food media, surfaces AI-assisted analysis, and lets users revisit previous uploads in a gallery. It pairs with the [`panpal-service`](../panpal-service) Spring Boot backend.
+> Part of the [PanPal](https://github.com/MRizzo1/panpal-hub) project. See also: [panpal-service](https://github.com/MRizzo1/panpal-service) (backend).
+
+PanPal is an AI-powered cooking helper. This repository is the Next.js App Router frontend that authenticates users, uploads food media, surfaces AI-assisted analysis, and lets users revisit previous uploads in a gallery. It pairs with the [panpal-service](https://github.com/MRizzo1/panpal-service) Spring Boot backend.
 
 See [`stack.md`](./stack.md) for product, stack, and convention details.
 
@@ -15,7 +17,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-The backend service must be reachable at `API_URL` (defaults to `http://localhost:8080`). To run it locally, see the README in `panpal-service`.
+The backend service must be reachable at `API_URL` (defaults to `http://localhost:8080`). To run it locally, see the [panpal-service README](https://github.com/MRizzo1/panpal-service).
 
 ## Environment Variables
 

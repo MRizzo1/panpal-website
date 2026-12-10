@@ -2,7 +2,8 @@
 
 import { useUser } from '@auth0/nextjs-auth0/client'
 import { useQuery } from '@tanstack/react-query'
-import { ChefHat, LogOut } from 'lucide-react'
+import Image from 'next/image'
+import { LogOut } from 'lucide-react'
 
 import { useAuthStore } from '@/lib/stores/useAuthStore'
 import { authService } from '@/lib/services/AuthService'
@@ -28,9 +29,12 @@ export function Header() {
         <header className="bg-card border-border border-b">
             <div className="container mx-auto flex items-center justify-between px-4 py-4">
                 <div className="flex items-center gap-2">
-                    <div className="bg-secondary/80 flex h-9 w-9 items-center justify-center rounded-full">
-                        <ChefHat className="text-foreground h-5 w-5" />
-                    </div>
+                    <Image
+                        src="/images/logo.png"
+                        alt="PanPal"
+                        width={36}
+                        height={36}
+                    />
                     <h1 className="text-xl font-semibold tracking-tight">
                         PanPal
                     </h1>

@@ -112,16 +112,18 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                     onDrop={handleDrop}
                     multiple={false}
                 >
-                    {({ getRootProps, getInputProps }) => (
+                    {({ getRootProps, getInputProps, open }) => (
                         <section
-                            className={cn(
-                                'bg-uploader border-border flex flex-1 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-10 py-16 text-center transition-colors duration-200',
-                                dragOver
-                                    ? 'border-primary bg-primary/10'
-                                    : 'hover:border-primary hover:bg-primary/10'
-                            )}
+                            {...getRootProps({
+                                className: cn(
+                                    'bg-uploader border-border flex flex-1 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-10 py-16 text-center transition-colors duration-200',
+                                    dragOver
+                                        ? 'border-primary bg-primary/10'
+                                        : 'hover:border-primary hover:bg-primary/10'
+                                ),
+                            })}
                         >
-                            <div {...getRootProps()}>
+                            <div>
                                 <input {...getInputProps()} />
                                 <div className="bg-background mx-auto flex h-16 w-16 items-center justify-center rounded-full">
                                     <Upload
@@ -143,7 +145,11 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                                     size="sm"
                                     className="mt-5 rounded-full px-6"
                                     type="button"
-                                    onClick={(e) => e.stopPropagation()}
+                                    onClick={(e) => {
+                                        // open() directly; stop the root's click handler from opening the dialog a second time
+                                        e.stopPropagation()
+                                        open()
+                                    }}
                                 >
                                     Browse files
                                 </Button>

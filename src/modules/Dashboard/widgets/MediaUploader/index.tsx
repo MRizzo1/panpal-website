@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { Upload, X, Loader2, ArrowRight } from 'lucide-react'
 import Dropzone from 'react-dropzone'
 
@@ -30,6 +30,10 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
     const [selectedFile, setSelectedFile] = useState<File | null>(null)
     const [dragOver, setDragOver] = useState<boolean>(false)
     const fileInputRef = useRef<HTMLInputElement>(null)
+
+    const filesLabels = useMemo(() => {
+        return FILE_LABELS.join(', ')
+    }, [])
 
     const uploadMutation = useUploadMedia()
 
@@ -115,19 +119,8 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                                     A photo of what you&rsquo;re making.
                                     We&rsquo;ll take it from there.
                                 </p>
-                                <Button
-                                    variant="default"
-                                    size="sm"
-                                    className="mt-5 rounded-full px-6"
-                                    type="button"
-                                    onClick={() =>
-                                        fileInputRef.current?.click()
-                                    }
-                                >
-                                    Browse files
-                                </Button>
                                 <p className="text-muted-foreground mt-3 text-xs">
-                                    {FILE_LABELS.join(', ')} up to {MAX_SIZE_MB}
+                                    {filesLabels} up to {MAX_SIZE_MB}
                                     MB
                                 </p>
                             </div>

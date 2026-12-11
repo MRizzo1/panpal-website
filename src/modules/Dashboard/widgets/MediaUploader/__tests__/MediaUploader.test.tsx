@@ -34,15 +34,6 @@ describe('MediaUploader', () => {
         clickSpy.mockRestore()
     })
 
-    it('opens the file dialog exactly once when "Browse files" is clicked', async () => {
-        const user = userEvent.setup()
-        render(<MediaUploader />)
-
-        await user.click(screen.getByRole('button', { name: 'Browse files' }))
-
-        expect(clickSpy).toHaveBeenCalledTimes(1)
-    })
-
     it('does not open the file dialog when the drop area background is clicked', async () => {
         const user = userEvent.setup()
         render(<MediaUploader />)

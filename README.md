@@ -11,8 +11,8 @@ See [`stack.md`](./stack.md) for product, stack, and convention details.
 Install dependencies and start the dev server:
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
@@ -40,11 +40,11 @@ Notes:
 
 ## Scripts
 
-- `npm run dev` — start the dev server.
-- `npm run build` — production build.
-- `npm run start` — run the production build.
-- `npm run lint` / `npm run lint:fix` — ESLint.
-- `npm run format` / `npm run format:check` — Prettier.
+- `pnpm dev` — start the dev server.
+- `pnpm build` — production build.
+- `pnpm start` — run the production build.
+- `pnpm lint` / `pnpm lint:fix` — ESLint.
+- `pnpm format` / `pnpm format:check` — Prettier.
 
 ## Project Layout
 

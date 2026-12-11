@@ -101,8 +101,8 @@ Project guidance lives outside `src`:
 
 Before finishing code changes, run the narrowest relevant checks:
 
-- `npm run lint` for TypeScript/React changes when feasible.
-- `npm run build` for route, server component, API, or configuration changes when feasible.
+- `pnpm lint` for TypeScript/React changes when feasible.
+- `pnpm build` for route, server component, API, or configuration changes when feasible.
 - Manual browser verification for meaningful UI changes.
 
 If a check cannot run because dependencies or environment variables are missing, report that clearly.

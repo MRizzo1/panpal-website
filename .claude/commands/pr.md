@@ -29,8 +29,8 @@ Read each changed file to understand what was modified and why.
 
 Before drafting:
 
-- `npx tsc --noEmit` — must pass.
-- `npm run lint` — must pass on changed files.
+- `pnpm exec tsc --noEmit` — must pass.
+- `pnpm lint` — must pass on changed files.
 - No uncommitted changes (warn if found).
 - Branch pushed to remote (push if not).
 
@@ -59,7 +59,7 @@ Types: `feat`, `fix`, `refactor`, `chore`, `docs`, `style`, `test`.
 
 ## Checklist
 
-- [ ] TypeScript clean (`npx tsc --noEmit`)
+- [ ] TypeScript clean (`pnpm exec tsc --noEmit`)
 - [ ] Lint clean on changed files
 - [ ] No `any` types introduced
 - [ ] No new React Context (use Zustand)

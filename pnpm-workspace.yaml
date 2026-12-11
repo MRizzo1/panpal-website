@@ -1,0 +1,9 @@
+overrides:
+  '@types/react': 19.2.7
+  '@types/react-dom': 19.2.3
+
+# Dependency install scripts are blocked by default. Both ship prebuilt
+# binaries, so their postinstall fallbacks are not needed.
+allowBuilds:
+  sharp: false
+  unrs-resolver: false

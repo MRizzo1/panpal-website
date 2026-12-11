@@ -42,7 +42,7 @@ This command writes code. `/plan` produces the plan. Do not start without a plan
 - Types in dedicated type files or co-located with their module.
 - Zod schemas at API boundaries.
 - No `any`.
-- **Verify:** `npx tsc --noEmit`. Lint only changed files.
+- **Verify:** `pnpm exec tsc --noEmit`. Lint only changed files.
 
 ---
 
@@ -51,7 +51,7 @@ This command writes code. `/plan` produces the plan. Do not start without a plan
 - TanStack Query for server state. Query keys include every discriminator.
 - Zustand for client state. No new React Context.
 - API route handlers: narrow, validated input, predictable responses.
-- **Verify:** `npm run lint` on changed files only.
+- **Verify:** `pnpm lint` on changed files only.
 
 ---
 
@@ -61,7 +61,7 @@ This command writes code. `/plan` produces the plan. Do not start without a plan
 - Radix primitives over raw HTML elements.
 - Tailwind utility classes, no inline styles.
 - Loading, error, and empty states for async UI.
-- **Verify:** `npm run lint` and `npx tsc --noEmit`.
+- **Verify:** `pnpm lint` and `pnpm exec tsc --noEmit`.
 
 ---
 
@@ -75,9 +75,9 @@ This command writes code. `/plan` produces the plan. Do not start without a plan
 
 ### Phase 5: Cleanup & Self-Review
 
-1. `npm run lint` — changed files only.
-2. `npx tsc --noEmit`.
-3. If tests were added: `npm run test` for those files.
+1. `pnpm lint` — changed files only.
+2. `pnpm exec tsc --noEmit`.
+3. If tests were added: `pnpm test` for those files.
 4. Load `review-checklist` and walk every **changed** file. Do not flag files the plan did not touch.
 
 Final gate:

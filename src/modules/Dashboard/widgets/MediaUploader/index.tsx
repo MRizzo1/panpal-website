@@ -1,12 +1,11 @@
 'use client'
 
 import Image from 'next/image'
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { Upload, X, Loader2, ArrowRight } from 'lucide-react'
 import Dropzone from 'react-dropzone'
 
 import { cn } from '@/lib/utils'
-import FetchError from '@/lib/httpClient/classes/FetchError'
 import { useUploadMedia } from '@/hooks/queriesMutations/media/use-media-mutations'
 import { Button } from '@/widgets/Button'
 import { Card } from '@/widgets/Card'
@@ -16,49 +15,21 @@ import {
     FILE_LABELS,
     MAX_SIZE_MB,
 } from '../../utils/constants'
+import {
+    formatFileSize,
+    formatFileType,
+    getUploadErrorMessage,
+} from '../../utils/helpers'
 
 interface MediaUploaderProps {
     onUploadSuccess?: () => void
-}
-
-function formatFileSize(bytes: number): string {
-    if (bytes < 1024 * 1024) {
-        return `${(bytes / 1024).toFixed(1)} KB`
-    }
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
-}
-
-const GENERIC_UPLOAD_ERROR = 'Upload failed. Please try again.'
-
-// 400 and 413 carry a user-safe message from the backend (e.g. unsupported type, too large).
-function getUploadErrorMessage(error: unknown): string {
-    if (
-        error instanceof FetchError &&
-        (error.status === 400 || error.status === 413)
-    ) {
-        const data: unknown = error.data
-        if (
-            typeof data === 'object' &&
-            data !== null &&
-            'error' in data &&
-            typeof data.error === 'string'
-        ) {
-            return data.error
-        }
-    }
-    return GENERIC_UPLOAD_ERROR
-}
-
-function formatFileType(mimeType: string): string {
-    const subtype = mimeType.split('/')[1]
-    if (!subtype) return mimeType
-    return subtype.toUpperCase()
 }
 
 export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
     const [preview, setPreview] = useState<string | null>(null)
     const [selectedFile, setSelectedFile] = useState<File | null>(null)
     const [dragOver, setDragOver] = useState<boolean>(false)
+    const fileInputRef = useRef<HTMLInputElement>(null)
 
     const uploadMutation = useUploadMedia()
 
@@ -111,8 +82,9 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                     onDragLeave={() => setDragOver(false)}
                     onDrop={handleDrop}
                     multiple={false}
+                    noClick
                 >
-                    {({ getRootProps, getInputProps, open }) => (
+                    {({ getRootProps, getInputProps }) => (
                         <section
                             {...getRootProps({
                                 className: cn(
@@ -124,7 +96,10 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                             })}
                         >
                             <div>
-                                <input {...getInputProps()} />
+                                <input
+                                    {...getInputProps()}
+                                    ref={fileInputRef}
+                                />
                                 <div className="bg-background mx-auto flex h-16 w-16 items-center justify-center rounded-full">
                                     <Upload
                                         className={cn(
@@ -145,11 +120,9 @@ export function MediaUploader({ onUploadSuccess }: MediaUploaderProps) {
                                     size="sm"
                                     className="mt-5 rounded-full px-6"
                                     type="button"
-                                    onClick={(e) => {
-                                        // open() directly; stop the root's click handler from opening the dialog a second time
-                                        e.stopPropagation()
-                                        open()
-                                    }}
+                                    onClick={() =>
+                                        fileInputRef.current?.click()
+                                    }
                                 >
                                     Browse files
                                 </Button>

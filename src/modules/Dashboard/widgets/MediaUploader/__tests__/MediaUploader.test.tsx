@@ -43,13 +43,13 @@ describe('MediaUploader', () => {
         expect(clickSpy).toHaveBeenCalledTimes(1)
     })
 
-    it('opens the file dialog when the drop area itself is clicked', async () => {
+    it('does not open the file dialog when the drop area background is clicked', async () => {
         const user = userEvent.setup()
         render(<MediaUploader />)
 
         await user.click(screen.getByText('Drop your dish here'))
 
-        expect(clickSpy).toHaveBeenCalledTimes(1)
+        expect(clickSpy).not.toHaveBeenCalled()
     })
 
     it('shows the preview after a valid file is selected', async () => {
